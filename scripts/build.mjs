@@ -1,3 +1,5 @@
+import {validatePageSource} from "./security.mjs";
+import {validateAssets} from "./asset-security.mjs";
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,6 +17,13 @@ const validateArticle=createArticleValidator(json("schemas/article-v1.json"));
 for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const result=generate(site,topics,records,templates,read,p=>fs.existsSync(path.join(root,'docs',p))&&fs.statSync(path.join(root,'docs',p)).isFile());
+for(const [p,html] of Object.entries(result.files)){
+ if(p.endsWith(".html"))validatePageSource(html,p);
+ if(!/^(?:[a-z0-9-]+\.html|sitemap\.xml|robots\.txt)$/.test(p))throw Error("Unexpected generated output: "+p);
+}
+const assetCount=validateAssets(path.join(root,"docs/assets"));
+if(read("docs/CNAME").trim()!=="interestingtodiscuss.com"||read("docs/.nojekyll").trim()!=="")throw Error("Unexpected Pages configuration");
+console.log("Static security checks passed: "+assetCount+" assets");
 fs.mkdirSync(output);
 for(const [p,c] of Object.entries(result.files))fs.writeFileSync(path.join(output,p),c);
 fs.cpSync(path.join(root,'docs/assets'),path.join(output,'assets'),{recursive:true});

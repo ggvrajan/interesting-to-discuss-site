@@ -1,3 +1,6 @@
+import {CSP,validatePageSource} from "./security.mjs";
+import {validateAssets} from "./asset-security.mjs";
+import os from "node:os";
 import {accessiblePage} from "./accessibility.mjs";
 import {renderMath} from "./math.mjs";
 import {renderFigure} from "./figures.mjs";
@@ -135,3 +138,28 @@ assert.deepEqual([...named.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1]),["Sci
 assert.equal(accessiblePage(repeated),named);
 assert.equal(accessiblePage(named),named);
 console.log("Unique scientific landmark names verified");
+
+for(const [file,html] of Object.entries(a.files))if(file.endsWith(".html"))validatePageSource(html,file);
+validatePageSource(mathPage,"math fixture");validatePageSource(sci,"figure fixture");
+const safe='<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="'+CSP+'"></head><body><p>Safe &lt;script&gt;</p></body></html>';
+assert.ok(validatePageSource(safe,"safe fixture"));
+for(const bad of [
+ safe.replace("script-src 'none'","script-src 'self'"),
+ safe.replace("</head>",'<meta http-equiv="refresh" content="1;url=https://example.com"></head>'),
+ safe.replace("</body>",'<script>bad</script></body>'),
+ safe.replace("</body>",'<iframe src="https://example.com"></iframe></body>'),
+ safe.replace("</body>",'<img src="assets/a.png" onerror="bad"></body>'),
+ safe.replace("</body>",'<a href="javascript:bad">Bad</a></body>'),
+ safe.replace("</body>",'<form action="/bad"></form></body>'),
+ safe.replace("</body>",'<p style="background:url(https://example.com)">Bad</p></body>')
+])assert.throws(()=>validatePageSource(bad,"unsafe fixture"),/Static security policy/);
+assert.ok(validateAssets(path.join(root,"docs/assets"))>=4);
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),"cms-assets-"));
+try{
+ for(const [name,bytes] of [["bad.js","bad"],["bad.webp","not a webp"],["bad.svg","<svg/>"],["site.css","@import 'https://example.com';"]]){
+  const p=path.join(temp,name);fs.writeFileSync(p,bytes);assert.throws(()=>validateAssets(temp),/Asset security policy/);fs.unlinkSync(p);
+ }
+ fs.symlink(path.join(root,"docs/assets/channel-logo.webp"),path.join(temp,"link.webp"));
+ assert.throws(()=>validateAssets(temp),/Asset security policy/);
+}finally{fs.rmSync(temp,{recursive:true,force:true});}
+console.log("E4 static security and unsafe asset regression tests passed");

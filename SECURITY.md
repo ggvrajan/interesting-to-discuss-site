@@ -16,3 +16,7 @@ Please do not disclose exploitable security details in a public issue. Use GitHu
 ## Domain migration checklist
 
 Verify domain ownership first, configure the exact DNS records and Pages custom domain, and enable HTTPS. Update canonical URLs, Open Graph URLs/images, sitemap.xml, robots.txt and the 404 page to the confirmed permanent URL. Submit the sitemap in Google Search Console only after confirming the final domain works. A project-path robots.txt is not the host-root robots policy.
+
+## CMS build security (E4)
+
+Preview source checks and parsed-browser DOM validation enforce the exact existing meta CSP, block active HTML and risky attributes, and restrict resource URLs. Assets must be reviewed static formats; the signature and source checks are defense in depth, not malware scanning or a general-purpose sanitizer. Dependency audit includes build/test dependencies and fails for high/critical advisories; all dependencies are locked and install lifecycle scripts disabled. Dependabot and weekly audit activate on the default branch after reviewed merge, without automatic merging or publishing. Repository settings, response headers, secret scanning and external link safety remain separate responsibilities.

@@ -28,3 +28,5 @@ D7/D8 final review: shared imported-essay presentation, exact catalogue-to-topic
 E1 schema validation passed. E2/E3: add Playwright three-engine responsive checks, selected axe gates, diagnostic reports and screenshots. Actual CI results and visual review must be confirmed before closing these milestones. E4-E6 security, publication controls and rollback remain.
 
 E2/E3: cross-browser run #10 passed 72/72, with three recurring axe rule categories remaining. Semantic remediation and stricter axe gating implemented; confirm rerun results before closure. No CSP weakening or production deployment.
+
+E2/E3 confirmed in run #12: 72/72 browser cases, zero axe findings, zero reported dependency vulnerabilities. E4: static security guards, browser DOM verification, asset restrictions, dependency update configuration and scheduled audit. CI confirmation and repository-level controls remain outstanding; E5/E6 follow.

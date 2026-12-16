@@ -22,6 +22,8 @@ jobs:
           node-version: '22'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=high
       - name: Test CMS
         run: npm test
       - name: Generate static preview
@@ -40,5 +42,3 @@ jobs:
           retention-days: 14
       - name: Check production directory unchanged
         run: git diff --exit-code -- docs
-      - name: Dependency vulnerability audit
-        run: npm audit --audit-level=high

@@ -35,3 +35,7 @@ Browser origin fidelity: the first full run passed 69/72 tests. Chromium blocked
 Run #10 passed 72/72 browser cases but reported 110 axe occurrences across three rule categories. The generator now puts the skip link inside the header landmark, treats article references as ordinary grouped content, and names and makes scientific scroll regions keyboard-focusable. All axe violations from the configured WCAG and best-practice tags now fail CI. Historical comparison removes only the explicitly approved semantic changes; baseline files and original source hashes remain untouched. Production files remain unchanged. A passing audit is not accessibility certification.
 
 Run #11 eliminated all three previous axe rule categories; all 63 existing-page cases passed, but the nine synthetic math cases exposed repeated region names (`landmark-unique`). Scientific tables and displayed equations now receive separate sequential accessible labels, including repeated table captions. Unit and browser tests check uniqueness. The full axe gate remains enabled. Await CI confirmation.
+
+## E4 static-site security
+
+Build-time source and asset validation and parsed DOM checks enforce the script-free policy. Allowed assets: WebP, PNG, JPEG, the reviewed favicon and existing site.css (no resource-loading CSS). Dependency audit runs before tests; weekly dependency monitoring and Dependabot are configured for the default branch after merge. No production changes.

@@ -1,3 +1,4 @@
+import {CSP,inspectSecurity} from "./security.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -87,6 +88,8 @@ try{
       try{
        const response=await page.goto(origin+"/"+file,{waitUntil:"load",timeout:20000});
        check(response?.ok(),"Page failed to load");
+       const securityErrors=await page.evaluate(inspectSecurity,{origin,policy:CSP});
+       check(!securityErrors.length,"Parsed DOM security policy: "+securityErrors.join("; "));
        const dom=await page.evaluate(async()=>{
         for(const im of document.images)im.loading="eager";
         await Promise.all([...document.images].map(im=>im.decode().catch(()=>{})));
