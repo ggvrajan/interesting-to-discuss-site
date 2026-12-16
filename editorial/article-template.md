@@ -12,7 +12,7 @@ Separate sourced facts, calculations, hypotheses, and opinion. Date historical f
 
 ### Visuals
 
-Use meaningful local image paths, alt text, captions, source attribution and units. Charts and tables must agree with the underlying data. Raw HTML or advanced math rendering is not yet specified for new Markdown content; legacy visuals are preserved in the original HTML until migration.
+Use meaningful local image paths, alt text, captions, source attribution and units. Charts and tables must agree with the underlying data. Raw HTML is not supported for new Markdown content; use LaTeX math as documented in mathematics.md; legacy visuals are preserved in the original HTML until migration.
 
 ### References
 

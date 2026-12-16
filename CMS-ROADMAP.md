@@ -14,3 +14,5 @@ No change to production is made by this initial catalogue. New source files outs
 ## Clarified scope
 
 Knowledge, education and scientific communication; not R&D or an academic journal. D3b/D3c: lightweight source and correction metadata, expanded content formats and editorial principles. D3a: build-time mathematics, still pending. G: practical editorial/source checks, not mandatory independent peer review. H: supervised research and news agent. Read editorial/policy.md.
+
+D3a implementation: static MathML using exact-version KaTeX, with early read-only GitHub Actions validation. Confirm actual CI execution and commit dependency lock before production. Browser compatibility, complete schema checks and publication automation remain subsequent stages.

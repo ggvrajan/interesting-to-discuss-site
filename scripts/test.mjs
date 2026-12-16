@@ -1,3 +1,4 @@
+import {renderMath} from "./math.mjs";
 import {renderFigure} from "./figures.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -104,3 +105,14 @@ const corrected={...news,updated_on:"2026-12-17",corrections:[{date:"2026-12-17"
 assert.ok(add(corrected).files['test-article.html'].includes('Synthetic correction'));
 assert.throws(()=>add({...corrected,corrections:[{date:"2026-12-18",note:"Future correction"}]}));
 console.log("Content format, source and correction tests passed");
+
+const mathBody="## Example\n\nThe expression \\(x^2+\\frac{1}{2}\\) is inline. A price of $50 stays ordinary text.\n\n\\[\n\\begin{aligned}\ndU&=T\\,dS-P\\,dV\\\\\ndH&=T\\,dS+V\\,dP\n\\end{aligned}\n\\]\n\n\\[\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\\]";
+const mathPage=add(sample,mathBody).files["test-article.html"];
+assert.equal((mathPage.match(/<math(?:\s|>)/g)||[]).length,3);
+assert.ok(mathPage.includes("<mfrac"));
+assert.ok(mathPage.includes("<mtable"));
+assert.ok(mathPage.includes("$50"));
+assert.ok(!mathPage.includes("<script"));
+for(const invalid of ["## Example\n\\(x^","## Example\n\\[\nx^2","## Example\n\\(\\frac{1}\\)","## Example\n\\(\\href{https://example.com}{x}\\)","## Example\n\\(\\gdef\\x{bad}\\x\\)"])assert.throws(()=>add(sample,invalid));
+assert.equal(renderMath("x^2"),renderMath("x^2"));
+console.log("D3a math rendering tests passed");

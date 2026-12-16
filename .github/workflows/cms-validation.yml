@@ -1,0 +1,40 @@
+name: CMS validation
+on:
+  push:
+    branches: [main, development/cms]
+  pull_request:
+    branches: [main, development/cms]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Install locked dependencies (bootstrap lock if absent)
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+            echo 'LOCKFILE_BASE64_BEGIN'
+            base64 -w0 package-lock.json
+            echo
+            echo 'LOCKFILE_BASE64_END'
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test CMS
+        run: npm test
+      - name: Generate static preview
+        run: npm run build
+      - name: Check production directory unchanged
+        run: git diff --exit-code -- docs
+      - name: Dependency vulnerability audit
+        run: npm audit --omit=dev --audit-level=high
