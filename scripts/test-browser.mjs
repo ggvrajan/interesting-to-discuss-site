@@ -68,11 +68,11 @@ try{
   const browser=await browserType.launch({headless:true});
   try{
    for(const size of sizes){
-    const context=await browser.newContext({viewport:{width:size.width,height:size.height},reducedMotion:"reduce"});
-    // Only the local preview may load. Map historical same-site absolute assets to local files.
+    const context=await browser.newContext({viewport:{width:size.width,height:size.height},reducedMotion:"reduce",serviceWorkers:"block"});
+    // Emulate the real HTTPS origin; fulfill every same-origin request from the local preview.
+    // No request is sent to production. CSP remains enabled.
     await context.route("**/*",async route=>{
      const url=new URL(route.request().url());
-     if(url.origin===base)return route.continue();
      if(url.origin===origin){try{const response=await route.fetch({url:base+url.pathname+url.search,maxRedirects:0});return route.fulfill({response});}catch{return route.abort();}}
      return route.abort();
     });
@@ -85,7 +85,7 @@ try{
       page.on("requestfailed",r=>{if(r.url().startsWith(base+"/")||r.url().startsWith(origin+"/"))failedLocal.push(r.url()+": "+r.failure()?.errorText)});
       page.on("response",r=>{if(r.status()>=400&&(r.url().startsWith(base+"/")||r.url().startsWith(origin+"/")))badResponses.push(r.url()+": "+r.status())});
       try{
-       const response=await page.goto(base+"/"+file,{waitUntil:"load",timeout:20000});
+       const response=await page.goto(origin+"/"+file,{waitUntil:"load",timeout:20000});
        check(response?.ok(),"Page failed to load");
        const dom=await page.evaluate(async()=>{
         for(const im of document.images)im.loading="eager";
@@ -106,7 +106,7 @@ try{
        if(engine==="chromium"&&size.name==="desktop"){
         // The generator checks links statically; the browser confirms actual DOM destinations.
         for(const href of dom.links){
-         const u=new URL(href,base+"/"+file);if(u.origin!==base&&u.origin!==origin)continue;
+         const u=new URL(href,origin+"/"+file);if(u.origin!==base&&u.origin!==origin)continue;
          const dest=u.pathname.slice(1)||"index.html";
          check(files.includes(dest),"Missing local page "+href);
          if(u.hash&&dest===file)check(dom.ids.includes(decodeURIComponent(u.hash.slice(1))),"Missing local anchor "+href);
@@ -145,6 +145,8 @@ try{
 }finally{
  await new Promise(resolve=>server.close(resolve));
  fs.writeFileSync(path.join(reportDir,"results.json"),JSON.stringify(report,null,2)+"\n");
+ const counts={};for(const finding of report.accessibilityFindings){const key=finding.rule+" ("+finding.impact+")";counts[key]=(counts[key]||0)+1;}
+ console.log("Accessibility findings by rule: "+JSON.stringify(counts));
  console.log("Browser validation: "+report.cases.length+" passed, "+report.failures.length+" failed; "+report.accessibilityFindings.length+" reported axe findings");
 }
 assert.equal(report.failures.length,0,"Browser validation failures; inspect browser-report/results.json");
