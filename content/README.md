@@ -23,3 +23,5 @@ Future stages: implement deterministic rendering and validation, migrate the leg
 D1/D2: migration/ holds extracted intermediate content and separately structured figures. Legacy metadata remains unchanged until individual activation. New Markdown articles can use the structured scientific figure blocks documented in editorial/scientific-figures.md.
 
 D3b/D3c: formats now distinguish news, explainers, examination updates/analysis, solved problems, data analysis and historical discussions from subject topics. Optional structured references and corrections appear in generated Markdown article pages. See editorial/policy.md.
+
+D4: JEE uses migrated-markdown. Its source body is article.md, figures and chapter references are structured JSON, and presentation.html preserves the historical introduction, navigation and page shell during migration. No article chapter prose is stored in that shell. The original docs/ page remains a comparison baseline. The legacy-import editorial marker and unknown dates are deliberately preserved. This is not new source verification or a new publication.

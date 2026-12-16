@@ -1,0 +1,122 @@
+{
+  "history": [
+    {
+      "label": "Council of IITs — history",
+      "url": "https://iitsystem.ac.in/history"
+    },
+    {
+      "label": "CAG NIT performance audit",
+      "url": "https://cag.gov.in/en/audit-report/details/2284"
+    },
+    {
+      "label": "PIB — IIIT expansion",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=68209"
+    },
+    {
+      "label": "JoSAA",
+      "url": "https://josaa.nic.in/"
+    }
+  ],
+  "quality": [
+    {
+      "label": "NIRF framework",
+      "url": "https://www.nirfindia.org/Home/About"
+    },
+    {
+      "label": "Sekhri (2020), Prestige Matters",
+      "url": "https://doi.org/10.1257/app.20140105"
+    },
+    {
+      "label": "Choudhury, Ganguli & Gaulé (2023)",
+      "url": "https://doi.org/10.1016/j.jdeveco.2023.103120"
+    }
+  ],
+  "evolution": [
+    {
+      "label": "2010 IIT committee report",
+      "url": "https://www.cse.iitk.ac.in/users/hk/ff/jeeChange.pdf"
+    },
+    {
+      "label": "NTA JEE overview",
+      "url": "https://nta.gov.in/exams/jee/"
+    },
+    {
+      "label": "JEE Advanced archive",
+      "url": "https://jeeadv.ac.in/archive.html"
+    }
+  ],
+  "competition": [
+    {
+      "label": "NTA Main 2026 results (original source)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420809492136.pdf"
+    },
+    {
+      "label": "JoSAA seat matrix",
+      "url": "https://josaa.nic.in/seat-matrix/"
+    },
+    {
+      "label": "Advanced 2026 result release",
+      "url": "https://jeeadv.ac.in/documents/Result2026PressRelease.pdf"
+    },
+    {
+      "label": "Reported 2026 seat matrix totals",
+      "url": "https://engineering.careers360.com/articles/josaa-2026-seat-matrix-4470-new-seats-added-iits-nits-iiits-gftis"
+    }
+  ],
+  "scores": [
+    {
+      "label": "NTA official JEE portal",
+      "url": "https://jeemain.nta.nic.in/"
+    },
+    {
+      "label": "Advanced results and annual reports",
+      "url": "https://jeeadv.ac.in/reports.html"
+    },
+    {
+      "label": "JoSAA opening and closing ranks",
+      "url": "https://josaa.nic.in/or-cr/"
+    }
+  ],
+  "preparation": [
+    {
+      "label": "Dunlosky et al. learning techniques review",
+      "url": "https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html"
+    },
+    {
+      "label": "NTA examination bulletin portal",
+      "url": "https://jeemain.nta.nic.in/"
+    },
+    {
+      "label": "Advanced question archive",
+      "url": "https://jeeadv.ac.in/archive.html"
+    }
+  ],
+  "eligibility": [
+    {
+      "label": "Advanced official eligibility",
+      "url": "https://jeeadv.ac.in/eligibility.html"
+    },
+    {
+      "label": "Main 2027 syllabus",
+      "url": "https://jeemain.nta.nic.in/document/syllabus-2027/"
+    },
+    {
+      "label": "JoSAA business rules",
+      "url": "https://josaa.nic.in/information-bulletin/"
+    }
+  ],
+  "counselling": [
+    {
+      "label": "JoSAA business rules",
+      "url": "https://josaa.nic.in/information-bulletin/"
+    },
+    {
+      "label": "Baswana et al. (2019), Centralized Admissions",
+      "url": "https://doi.org/10.1287/inte.2019.1007"
+    },
+    {
+      "label": "CSAB tentative vacancy matrix",
+      "url": "https://csab.nic.in/document/tentative-seat-vacancy-for-csab-special-rounds-2026/"
+    }
+  ]
+}

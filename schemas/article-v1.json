@@ -131,7 +131,8 @@
         "format": {
           "enum": [
             "markdown",
-            "legacy-html"
+            "legacy-html",
+            "migrated-markdown"
           ]
         },
         "path": {
@@ -535,6 +536,43 @@
           },
           "references": {
             "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "format": {
+                "const": "migrated-markdown"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "path": {
+                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
+              }
+            }
+          },
+          "status": {
+            "const": "published"
+          },
+          "editorial": {
+            "properties": {
+              "review_status": {
+                "const": "legacy-import"
+              }
+            }
+          },
+          "migration": {
+            "type": "object"
           }
         }
       }

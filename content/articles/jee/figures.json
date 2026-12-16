@@ -1,0 +1,250 @@
+{
+  "history-1": {
+    "type": "bar",
+    "title": "JoSAA participating institutions, 2026",
+    "unit": "Number of institutions",
+    "caption": "Total: 138. Counts from the original research snapshot; not the entire Indian higher education system.",
+    "rows": [
+      {
+        "label": "IIT",
+        "value": "23",
+        "width_percent": 41.07142857142857
+      },
+      {
+        "label": "IISc",
+        "value": "1",
+        "width_percent": 1.7857142857142856
+      },
+      {
+        "label": "NIT",
+        "value": "31",
+        "width_percent": 55.35714285714286
+      },
+      {
+        "label": "IIEST",
+        "value": "1",
+        "width_percent": 1.7857142857142856
+      },
+      {
+        "label": "IIIT",
+        "value": "26",
+        "width_percent": 46.42857142857143
+      },
+      {
+        "label": "Other GFTI",
+        "value": "56",
+        "width_percent": 100
+      }
+    ]
+  },
+  "quality-1": {
+    "type": "bar",
+    "title": "NIRF engineering framework",
+    "unit": "Weight (%)",
+    "caption": "Framework weights cited in the documentary; reputation is only one dimension.",
+    "rows": [
+      {
+        "label": "Teaching & resources",
+        "value": "30%",
+        "width_percent": 100
+      },
+      {
+        "label": "Research",
+        "value": "30%",
+        "width_percent": 100
+      },
+      {
+        "label": "Graduation outcomes",
+        "value": "20%",
+        "width_percent": 66.66666666666666
+      },
+      {
+        "label": "Outreach & inclusion",
+        "value": "10%",
+        "width_percent": 33.33333333333333
+      },
+      {
+        "label": "Perception",
+        "value": "10%",
+        "width_percent": 33.33333333333333
+      }
+    ]
+  },
+  "evolution-1": {
+    "type": "flow",
+    "title": "A changing admission architecture",
+    "caption": "Selected historical milestones.",
+    "steps": [
+      {
+        "label": "1961",
+        "detail": "Common IIT entrance"
+      },
+      {
+        "label": "2002",
+        "detail": "IIT-JEE and AIEEE"
+      },
+      {
+        "label": "2013",
+        "detail": "Main and Advanced"
+      },
+      {
+        "label": "2015 onward",
+        "detail": "Unified counselling and digital testing"
+      }
+    ]
+  },
+  "competition-1": {
+    "type": "bar",
+    "title": "Unique Main candidates",
+    "unit": "Lakh candidates",
+    "caption": "Source: NTA releases cited in the original research; rounded counts.",
+    "rows": [
+      {
+        "label": "2022",
+        "value": "9.06",
+        "width_percent": 56.625
+      },
+      {
+        "label": "2023",
+        "value": "11.13",
+        "width_percent": 69.5625
+      },
+      {
+        "label": "2024",
+        "value": "14.15",
+        "width_percent": 88.4375
+      },
+      {
+        "label": "2025",
+        "value": "14.75",
+        "width_percent": 92.1875
+      },
+      {
+        "label": "2026",
+        "value": "15.38",
+        "width_percent": 96.125
+      }
+    ]
+  },
+  "competition-2": {
+    "type": "table",
+    "caption": "Offered capacity, not final admissions; original storyboard uses reported matrix totals.",
+    "columns": [
+      "Year",
+      "JoSAA seats",
+      "Seats / Main candidates"
+    ],
+    "rows": [
+      [
+        "2022",
+        "54,477",
+        "≈ 6.02%"
+      ],
+      [
+        "2026",
+        "67,323",
+        "≈ 4.38%"
+      ]
+    ]
+  },
+  "scores-1": {
+    "type": "table",
+    "caption": "Theoretical rank estimates from the research draft; not official rank predictions.",
+    "columns": [
+      "Illustration",
+      "2022 population",
+      "2026 population"
+    ],
+    "rows": [
+      [
+        "99 percentile",
+        "≈ 9,057",
+        "≈ 15,386"
+      ],
+      [
+        "99.9 percentile",
+        "≈ 907",
+        "≈ 1,539"
+      ]
+    ]
+  },
+  "preparation-1": {
+    "type": "flow",
+    "title": "A learning feedback loop",
+    "caption": "Proposed educational framework, not a guaranteed outcome.",
+    "steps": [
+      {
+        "label": "Understand",
+        "detail": "Concepts & examples"
+      },
+      {
+        "label": "Apply",
+        "detail": "Independent problems"
+      },
+      {
+        "label": "Test",
+        "detail": "Timed practice"
+      },
+      {
+        "label": "Revise",
+        "detail": "Error analysis & retesting"
+      }
+    ]
+  },
+  "eligibility-1": {
+    "type": "bar",
+    "title": "Standard central seat distribution",
+    "unit": "Share (%)",
+    "caption": "Illustration of standard distribution; actual programme seat matrices and horizontal reservation rules apply.",
+    "rows": [
+      {
+        "label": "Open",
+        "value": "40.5%",
+        "width_percent": 100
+      },
+      {
+        "label": "OBC-NCL",
+        "value": "27%",
+        "width_percent": 66.66666666666666
+      },
+      {
+        "label": "SC",
+        "value": "15%",
+        "width_percent": 37.03703703703704
+      },
+      {
+        "label": "EWS",
+        "value": "10%",
+        "width_percent": 24.691358024691358
+      },
+      {
+        "label": "ST",
+        "value": "7.5%",
+        "width_percent": 18.51851851851852
+      }
+    ]
+  },
+  "counselling-1": {
+    "type": "flow",
+    "title": "From rank to admission",
+    "caption": "Illustrative sequence; follow official round deadlines.",
+    "steps": [
+      {
+        "label": "Register",
+        "detail": "Check eligibility"
+      },
+      {
+        "label": "Choose",
+        "detail": "Order preferences"
+      },
+      {
+        "label": "Allot",
+        "detail": "Rank & capacity"
+      },
+      {
+        "label": "Verify",
+        "detail": "Pay and report"
+      }
+    ]
+  }
+}

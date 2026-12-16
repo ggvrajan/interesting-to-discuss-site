@@ -15,7 +15,7 @@ export function validateEditorial(r){
  check(Array.isArray(corrections)&&corrections.length<=100,"invalid corrections");
  let last="";
  for(const c of corrections){check(keys(c,"date,note")&&iso(c.date)&&text(c.note)&&r.published_on&&r.updated_on&&c.date>=r.published_on&&c.date<=r.updated_on&&c.date>=last,"invalid correction record");last=c.date;}
- if(r.source.format==="legacy-html")return;
+ if(["legacy-html","migrated-markdown"].includes(r.source.format))return;
  const method=r.editorial.verification_method;
  check(method===undefined||["sources","calculation","both","established-knowledge"].includes(method),"unknown verification method");
  if(["news","examination-update","research-update","historical-discussion"].includes(r.format)){

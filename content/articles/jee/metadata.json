@@ -19,8 +19,8 @@
   "tags": [],
   "url_path": "/jee.html",
   "source": {
-    "format": "legacy-html",
-    "path": "docs/jee.html"
+    "format": "migrated-markdown",
+    "path": "content/articles/jee/article.md"
   },
   "sections": [
     {

@@ -116,3 +116,10 @@ assert.ok(!mathPage.includes("<script"));
 for(const invalid of ["## Example\n\\(x^","## Example\n\\[\nx^2","## Example\n\\(\\frac{1}\\)","## Example\n\\(\\href{https://example.com}{x}\\)","## Example\n\\(\\gdef\\x{bad}\\x\\)"])assert.throws(()=>add(sample,invalid));
 assert.equal(renderMath("x^2"),renderMath("x^2"));
 console.log("D3a math rendering tests passed");
+
+for(const r of records.filter(r=>r.source.format==="migrated-markdown")){
+ const original=read("docs/"+r.slug+".html");
+ assert.equal(canon(a.files[r.slug+".html"]).replace(/&amp;/g,"&"),canon(original).replace(/&amp;/g,"&"),r.id+" complete migrated page");
+ assert.equal((a.files[r.slug+".html"].match(/<figure\b/g)||[]).length,r.migration.figure_count);
+}
+console.log("Migrated full-page comparison passed");
