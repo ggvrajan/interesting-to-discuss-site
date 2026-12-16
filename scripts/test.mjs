@@ -124,6 +124,14 @@ for(const r of records.filter(r=>r.source.format==="migrated-markdown")){
 }
 console.log("Current catalogue isolation passed");
 
-assert.ok(mathPage.includes('class="math-display" role="region" tabindex="0" aria-label="Displayed equation"'));
-assert.ok(sci.includes('class="table-wrap" role="region" tabindex="0" aria-label="Illustrative"'));
+assert.ok(mathPage.includes('class="math-display" role="region" tabindex="0" aria-label="Displayed equation 1"'));
+assert.ok(sci.includes('class="table-wrap" role="region" tabindex="0" aria-label="Scientific table 1: Illustrative"'));
 assert.ok(!news || !add(news).files["test-article.html"].includes('<aside class="references">'));
+
+assert.ok(mathPage.includes('aria-label="Displayed equation 2"'));
+const repeated='<div class="table-wrap"><table><caption>Same &amp; caption</caption></table></div>'.repeat(2)+'<div class="math-display" style="overflow-x:auto"></div>'.repeat(2);
+const named=accessiblePage(repeated);
+assert.deepEqual([...named.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1]),["Scientific table 1: Same &amp; caption","Scientific table 2: Same &amp; caption","Displayed equation 1","Displayed equation 2"]);
+assert.equal(accessiblePage(repeated),named);
+assert.equal(accessiblePage(named),named);
+console.log("Unique scientific landmark names verified");

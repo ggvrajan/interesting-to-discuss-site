@@ -125,9 +125,13 @@ try{
         await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0)});
        }
        // Verify keyboard focus for scientific scroll containers, including on narrow screens.
+       const scientificNames=new Set();
        for(const region of await page.locator(".table-wrap,.math-display").all()){
         check(await region.getAttribute("tabindex")==="0","Scientific scroll region missing keyboard focus");
-        check(await region.getAttribute("aria-label"),"Scientific scroll region missing name");
+        const name=await region.getAttribute("aria-label");
+        check(name,"Scientific scroll region missing name");
+        check(!scientificNames.has(name),"Duplicate scientific region name: "+name);
+        scientificNames.add(name);
         await region.focus();
         check(await region.evaluate(el=>el===document.activeElement),"Scientific scroll region cannot receive focus");
        }
