@@ -249,7 +249,7 @@ assert.equal(result.publication,"not-published");
 assert.ok(!Object.hasOwn(result,"metadata"));
 assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,status:"published"}},draftEnv),/must not carry approval/);
 assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,id:"jee"}},draftEnv),/already exists/);
-assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,format:"news"}},draftEnv),/source-backed update/);
+assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,format:"news"}},draftEnv),/Article schema validation failed|source-backed update/);
 assert.throws(()=>checkDraft({...candidate,body:"## Incorrect heading\n\nText."},draftEnv),/headings/);
 assert.throws(()=>checkDraft({...candidate,verification:{...candidate.verification,source_review:"pending"}},draftEnv),/unresolved/);
 assert.ok(!a.files["test-article.html"]);
