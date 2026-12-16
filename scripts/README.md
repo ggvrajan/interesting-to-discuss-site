@@ -57,3 +57,7 @@ search.html is a public metadata/chapter index with five subject groups, twelve 
 ## F3 RSS subscriptions
 
 Eight deterministic RSS 2.0 feeds: all publications, news/research updates, examination updates and five subjects. Undated historical entries omit pubDate; no fabricated dates. Published-only metadata, stable canonical GUIDs, escaped descriptions, and empty feeds allowed. feeds.html is the human-readable directory; normal pages advertise the all-publications feed through an alternate link. Python standard-library XML validation checks actual preview files against catalogue metadata. Release and rollback allowlists recognize only the eight named feeds. No new npm dependencies or runtime scripts. Feeds become available after reviewed deployment.
+
+## F4–F6 consolidated publishing infrastructure
+
+News, research and examination updates have separate sections, with published-only routing and honest empty states. Article date meta tags and sitemap lastmod use recorded dates only. Independent Python SEO audit checks canonical URL, Open Graph URL, unique titles, descriptions, indexability, dates and sitemap membership. Successful pushes to development/cms prepare a review-only release artifact against the fetched main commit, including complete preview files and SHA-256 proposal. No copy into docs, approval, merge or deployment is performed. Review artifacts expire after 14 days.

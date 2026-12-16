@@ -9,8 +9,8 @@ export function makeFeeds(site,taxonomy,records){
  const published=records.filter(r=>r.status==="published");
  const groups=[
   {file:"rss.xml",name:"All publications",page:"articles.html",description:"All published articles and discussions.",items:published},
-  {file:"rss-news.xml",name:"News and research updates",page:"articles.html",description:"Published news and research updates.",items:published.filter(r=>["news","research-update"].includes(r.format))},
-  {file:"rss-examinations.xml",name:"Examination updates",page:"topics.html#education",description:"Published examination updates.",items:published.filter(r=>r.format==="examination-update")},
+  {file:"rss-news.xml",name:"News and research updates",page:"news.html",description:"Published news and research updates.",items:published.filter(r=>["news","research-update"].includes(r.format))},
+  {file:"rss-examinations.xml",name:"Examination updates",page:"news.html#examinations",description:"Published examination updates.",items:published.filter(r=>r.format==="examination-update")},
   ...taxonomy.map(t=>({file:"rss-"+t.id+".xml",name:t.label,page:"topics.html#"+t.id,description:t.description,items:published.filter(r=>r.topics.includes(t.id))}))
  ];
  const files={};

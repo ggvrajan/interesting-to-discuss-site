@@ -19,7 +19,7 @@ for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const exists=p=>fs.existsSync(path.join(root,'docs',p));
 const run=()=>generate(site,tax,records,templates,read,exists);const a=run();assert.deepEqual(a,run());
-for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a><a href="search.html">Find</a>').replace("</head>",'<link rel="alternate" type="application/rss+xml" title="Interesting to discuss — All publications" href="https://interestingtodiscuss.com/rss.xml"></head>').replace('<footer class="shell footer">','<footer class="shell footer"><a href="feeds.html">RSS subscriptions</a>')));
+for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a><a href="search.html">Find</a><a href="news.html">News</a>').replace("</head>",'<link rel="alternate" type="application/rss+xml" title="Interesting to discuss — All publications" href="https://interestingtodiscuss.com/rss.xml"></head>').replace('<footer class="shell footer">','<footer class="shell footer"><a href="feeds.html">RSS subscriptions</a>')));
 const sample={
   "schema_version": 1,
   "id": "test-article",
@@ -218,3 +218,24 @@ assert.ok(a.files["sitemap.xml"].includes(site.base_url+"feeds.html"));
 assert.ok(!a.files["sitemap.xml"].includes("rss.xml"));
 assert.throws(()=>add({...sample,title:"Bad\u0001XML"}),/Invalid XML character/);
 console.log("F3 RSS tests passed: eight feeds, published-only routing, real dates, stable GUIDs and safe escaping");
+
+const updates=a.files["news.html"];
+assert.ok(updates.includes("<h1>News and updates</h1>"));
+assert.equal((updates.match(/No published updates in this category yet\./g)||[]).length,3);
+assert.ok(!updates.includes("jee.html"));
+assert.ok(!p.files["news.html"].includes("test-article.html"));
+for(const format of ["news","research-update","examination-update"]){
+ const x=add({...news,format});
+ assert.ok(x.files["news.html"].includes("test-article.html"));
+ assert.ok(!add({...news,format,status:"approved"}).files["news.html"].includes("test-article.html"));
+}
+assert.ok(p.files["test-article.html"].includes('<meta property="article:published_time" content="2026-12-16">'));
+assert.ok(add(corrected).files["test-article.html"].includes('<meta property="article:modified_time" content="2026-12-17">'));
+assert.ok(p.files["sitemap.xml"].includes('<loc>'+site.base_url+'test-article.html</loc><lastmod>2026-12-16</lastmod>'));
+assert.ok(add(corrected).files["sitemap.xml"].includes('<loc>'+site.base_url+'test-article.html</loc><lastmod>2026-12-17</lastmod>'));
+assert.ok(!a.files["sitemap.xml"].includes("<lastmod>"));
+assert.ok(a.files["sitemap.xml"].includes(site.base_url+"news.html"));
+assert.ok(a.files["index.html"].includes('href="news.html"'));
+assert.ok(!a.files["jee.html"].includes("article:published_time"));
+validatePageSource(updates,"updates page");
+console.log("F4/F5 news and SEO tests passed: verified-format routing, unpublished exclusion, canonical sitemap and genuine metadata dates");

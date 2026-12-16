@@ -22,3 +22,7 @@ Protect main with a ruleset or branch protection: require pull requests and pass
 ## Automated rehearsal
 
 CI checks out full Git history and runs a review-only proposal and rollback rehearsal against the fixed original deployment commit. It verifies each of the 15 recovered files against its original Git blob, tests incorrect digests and changed preview bytes, refuses overwrite of an existing recovery directory, and confirms a clean source tree. The rehearsal supplies its own test digest, not owner approval. Repository rulesets were empty and main was unprotected at the last inspection; real release remains blocked by the documented owner controls.
+
+## F6 review artifact
+
+After all validation steps succeed on a push to development/cms, CI prepares a proposal against the fetched origin/main and archives the complete build-preview (including .nojekyll) and proposal JSON in release-candidate-review-only. This is public-safe review material, not an approval or a deployment. Verify main is still current and the exact digest before any later release PR. No workflow receives a write token or copies preview files to docs.

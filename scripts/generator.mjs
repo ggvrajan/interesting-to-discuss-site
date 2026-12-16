@@ -1,3 +1,5 @@
+import {renderNews} from "./news.mjs";
+import {articleDateMetadata,makeSitemap} from "./seo.mjs";
 import {makeFeeds,renderFeedDirectory} from "./feeds.mjs";
 import {renderSearch} from "./search.mjs";
 import {renderLibrary} from "./library.mjs";
@@ -80,15 +82,18 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  const feeds=makeFeeds(site,taxonomy,published);
  Object.assign(out,feeds.files);
  out["feeds.html"]=fill(read("templates/feeds.html"),{FEEDS_BODY:renderFeedDirectory(feeds.groups,esc)});
+ out["news.html"]=fill(read("templates/news.html"),{NEWS_BODY:renderNews(published,taxonomy,esc)});
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");
- out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html","search.html","feeds.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
+ out["sitemap.xml"]=makeSitemap(site,["","about.html","topics.html","articles.html","search.html","feeds.html","news.html"],published,esc);
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
  for(const p of Object.keys(out))if(p.endsWith(".html")){
-  if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a><a href="search.html"'+(p==="search.html"?' aria-current="page"':'')+'>Find</a>');
+  if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a><a href="search.html"'+(p==="search.html"?' aria-current="page"':'')+'>Find</a><a href="news.html"'+(p==="news.html"?' aria-current="page"':'')+'>News</a>');
   if(p!=="404.html"){
    out[p]=out[p].replace("</head>",'<link rel="alternate" type="application/rss+xml" title="Interesting to discuss — All publications" href="https://interestingtodiscuss.com/rss.xml"></head>');
    out[p]=out[p].replace('<footer class="shell footer">','<footer class="shell footer"><a href="feeds.html">RSS subscriptions</a>');
   }
+  const article=published.find(r=>url(r)===p);
+  if(article)out[p]=out[p].replace("</head>",articleDateMetadata(article)+"</head>");
   out[p]=accessiblePage(out[p]);
  }
  // Validate internal links in generated HTML, including existing legacy anchors.
