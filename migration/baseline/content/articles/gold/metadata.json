@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "gold",
+  "slug": "gold",
+  "title": "Gold, the US Dollar and Federal Reserve Policy",
+  "summary": "Explore the relationship between monetary policy, real yields, gold and the wider economy.",
+  "format": "research-essay",
+  "language": "en",
+  "status": "published",
+  "published_on": null,
+  "updated_on": null,
+  "primary_topic": "economics-finance",
+  "topics": [
+    "science-mathematics",
+    "economics-finance",
+    "technology-ai"
+  ],
+  "tags": [],
+  "url_path": "/gold.html",
+  "source": {
+    "format": "migrated-markdown",
+    "path": "content/articles/gold/article.md"
+  },
+  "sections": [
+    {
+      "id": "landscape",
+      "title": "Introduction and macroeconomic landscape",
+      "topics": [
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "real-yields",
+      "title": "Federal Reserve policy and real yields",
+      "topics": [
+        "science-mathematics",
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Why economists disagree about monetary tightening",
+      "topics": [
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "debt",
+      "title": "The American debt problem",
+      "topics": [
+        "science-mathematics",
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "world",
+      "title": "China, India, Japan, Europe and the Gulf",
+      "topics": [
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "buyers",
+      "title": "Who buys gold, and why?",
+      "topics": [
+        "economics-finance"
+      ]
+    },
+    {
+      "id": "households",
+      "title": "Impact on businesses, households and artificial intelligence",
+      "topics": [
+        "economics-finance",
+        "technology-ai"
+      ]
+    },
+    {
+      "id": "scenarios",
+      "title": "Four possible futures and a framework for monitoring evidence",
+      "topics": [
+        "economics-finance"
+      ]
+    }
+  ],
+  "media": {
+    "channel_url": "https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA",
+    "video_url": null
+  },
+  "editorial": {
+    "review_status": "legacy-import",
+    "source_note": "Existing published essay adapted from the longer gold–dollar–Fed research draft dated 28 November 2026, not the exact final video narration.",
+    "source_review": "pending",
+    "approval_date": null
+  },
+  "migration": {
+    "figure_count": 8,
+    "source_blob_sha": "4898f3f4c57ab9af1bae9b3a4d66d7477f963706"
+  }
+}

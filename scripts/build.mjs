@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createArticleValidator} from './schema.mjs';
 import {generate} from './generator.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -10,6 +11,8 @@ if(fs.existsSync(output))throw Error('build-preview already exists; move or remo
 const site=json('content/site.json');
 const topics=json('content/topics.json').topics;
 const records=fs.readdirSync(path.join(root,'content/articles'),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>json('content/articles/'+x.name+'/metadata.json'));
+const validateArticle=createArticleValidator(json("schemas/article-v1.json"));
+for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const result=generate(site,topics,records,templates,read,p=>fs.existsSync(path.join(root,'docs',p))&&fs.statSync(path.join(root,'docs',p)).isFile());
 fs.mkdirSync(output);

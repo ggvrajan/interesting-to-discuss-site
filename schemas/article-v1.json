@@ -345,9 +345,11 @@
               "format": {
                 "const": "markdown"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "properties": {
@@ -356,7 +358,8 @@
               "path": {
                 "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
               }
-            }
+            },
+            "type": "object"
           },
           "published_on": {
             "type": "string",
@@ -377,12 +380,14 @@
                 "type": "string",
                 "format": "date"
               }
-            }
+            },
+            "type": "object"
           },
           "migration": {
             "type": "null"
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
@@ -393,9 +398,11 @@
               "format": {
                 "const": "legacy-html"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "properties": {
@@ -404,12 +411,14 @@
               "path": {
                 "pattern": "^docs/[a-z0-9-]+\\.html$"
               }
-            }
+            },
+            "type": "object"
           },
           "migration": {
             "type": "object"
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
@@ -428,9 +437,11 @@
               "format": {
                 "const": "markdown"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "required": [
@@ -451,12 +462,14 @@
               "source_review": {
                 "const": "verified"
               }
-            }
+            },
+            "type": "object"
           },
           "references": {
             "minItems": 1
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
@@ -473,12 +486,13 @@
               "format": {
                 "const": "markdown"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
-        "required": [],
         "properties": {
           "editorial": {
             "required": [
@@ -495,9 +509,11 @@
               "calculation_checked": {
                 "const": true
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
@@ -508,16 +524,19 @@
               "format": {
                 "const": "markdown"
               }
-            }
+            },
+            "type": "object"
           },
           "editorial": {
             "properties": {
               "source_review": {
                 "const": "not-required"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "properties": {
@@ -532,12 +551,14 @@
                   "established-knowledge"
                 ]
               }
-            }
+            },
+            "type": "object"
           },
           "references": {
             "maxItems": 0
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
@@ -548,9 +569,11 @@
               "format": {
                 "const": "migrated-markdown"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "properties": {
@@ -559,7 +582,8 @@
               "path": {
                 "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
               }
-            }
+            },
+            "type": "object"
           },
           "status": {
             "const": "published"
@@ -569,12 +593,14 @@
               "review_status": {
                 "const": "legacy-import"
               }
-            }
+            },
+            "type": "object"
           },
           "migration": {
             "type": "object"
           }
-        }
+        },
+        "type": "object"
       }
     }
   ]

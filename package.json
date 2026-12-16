@@ -7,10 +7,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/test.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-migration.mjs",
     "build": "node scripts/build.mjs"
   },
   "dependencies": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
   }
 }

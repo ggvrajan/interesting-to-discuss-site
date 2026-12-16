@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "jee",
+  "slug": "jee",
+  "title": "Understanding the Joint Entrance Examination",
+  "summary": "Explore the history of engineering institutions, competition, capacity, scores, eligibility and counselling.",
+  "format": "research-essay",
+  "language": "en",
+  "status": "published",
+  "published_on": null,
+  "updated_on": null,
+  "primary_topic": "education",
+  "topics": [
+    "science-mathematics",
+    "education",
+    "society",
+    "technology-ai"
+  ],
+  "tags": [],
+  "url_path": "/jee.html",
+  "source": {
+    "format": "migrated-markdown",
+    "path": "content/articles/jee/article.md"
+  },
+  "sections": [
+    {
+      "id": "history",
+      "title": "The history of IITs, NITs and IIITs in India",
+      "topics": [
+        "education",
+        "technology-ai"
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Evaluating institutional quality and outcomes",
+      "topics": [
+        "education",
+        "society",
+        "technology-ai"
+      ]
+    },
+    {
+      "id": "evolution",
+      "title": "Evolution of the Joint Entrance Examination",
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "competition",
+      "title": "Competition dynamics and capacity analysis",
+      "topics": [
+        "science-mathematics",
+        "education",
+        "society"
+      ]
+    },
+    {
+      "id": "scores",
+      "title": "Understanding scores, percentiles and cutoffs",
+      "topics": [
+        "science-mathematics",
+        "education"
+      ]
+    },
+    {
+      "id": "preparation",
+      "title": "Preparation frameworks and exam architecture",
+      "topics": [
+        "science-mathematics",
+        "education"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "title": "Eligibility rules, syllabi and quotas",
+      "topics": [
+        "education",
+        "society"
+      ]
+    },
+    {
+      "id": "counselling",
+      "title": "Counselling, seat allocation and vacancies",
+      "topics": [
+        "education"
+      ]
+    }
+  ],
+  "media": {
+    "channel_url": "https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA",
+    "video_url": null
+  },
+  "editorial": {
+    "review_status": "legacy-import",
+    "source_note": "Existing published essay adapted from the JEE research storyboard; research snapshot 5 December 2026.",
+    "source_review": "pending",
+    "approval_date": null
+  },
+  "migration": {
+    "figure_count": 9,
+    "source_blob_sha": "155f0ba8dd92679f19d67fb5efe098ab85a37ec6"
+  }
+}

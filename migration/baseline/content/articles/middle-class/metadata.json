@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "middle-class",
+  "slug": "middle-class",
+  "title": "The Middle-Class Paradox",
+  "summary": "Explore purchasing power, living standards and the economic pressures shaping households.",
+  "format": "research-essay",
+  "language": "en",
+  "status": "published",
+  "published_on": null,
+  "updated_on": null,
+  "primary_topic": "society",
+  "topics": [
+    "science-mathematics",
+    "education",
+    "economics-finance",
+    "society",
+    "technology-ai"
+  ],
+  "tags": [],
+  "url_path": "/middle-class.html",
+  "source": {
+    "format": "migrated-markdown",
+    "path": "content/articles/middle-class/article.md"
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "title": "The middle-class paradox: income is not freedom",
+      "topics": [
+        "economics-finance",
+        "society"
+      ]
+    },
+    {
+      "id": "cities",
+      "title": "Purchasing power and six professional lives",
+      "topics": [
+        "science-mathematics",
+        "economics-finance",
+        "society"
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "Risk-bearing capacity, entrepreneurship and inherited beliefs",
+      "topics": [
+        "economics-finance",
+        "society"
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Education as inheritance and positional competition",
+      "topics": [
+        "education",
+        "society"
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "Savings, inflation and consumption",
+      "topics": [
+        "science-mathematics",
+        "economics-finance",
+        "society"
+      ]
+    },
+    {
+      "id": "society",
+      "title": "Social networks, uncertainty and caregiving",
+      "topics": [
+        "society"
+      ]
+    },
+    {
+      "id": "mobility",
+      "title": "Social mobility, inheritance and technological change",
+      "topics": [
+        "science-mathematics",
+        "education",
+        "economics-finance",
+        "society",
+        "technology-ai"
+      ]
+    },
+    {
+      "id": "freedom",
+      "title": "Money, happiness and the pursuit of freedom",
+      "topics": [
+        "economics-finance",
+        "society"
+      ]
+    }
+  ],
+  "media": {
+    "channel_url": "https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA",
+    "video_url": null
+  },
+  "editorial": {
+    "review_status": "legacy-import",
+    "source_note": "Existing published essay adapted from both final middle-class narration files.",
+    "source_review": "pending",
+    "approval_date": null
+  },
+  "migration": {
+    "figure_count": 9,
+    "source_blob_sha": "9aebb5926005b01a7d60b42c7f0605b0e093fbed"
+  }
+}

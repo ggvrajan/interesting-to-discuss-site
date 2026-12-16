@@ -19,3 +19,7 @@ Static KaTeX MathML is generated at build time. See editorial/mathematics.md. Th
 ## D7/D8 migration completion
 
 The shared presentation renderer now generates all migrated article shells from presentation.json and metadata. Tests check historical source blob hashes, full-page equivalence, exact chapter and topic mapping, references, sitemap and isolation from newly added articles. Current original docs/ files are migration baselines; preserve these fixtures independently before allowing revisions in production. GitHub Actions validates the entire suite; external source availability and browser visual tests are not part of this migration comparison.
+
+## Stage E1 / historical baselines
+
+Ajv 2020-12 and format validation run for every current article record before generation. Existing cross-record and editorial checks remain active. Historical migration regression inputs are frozen under migration/baseline/ so normal content edits no longer require modifying historical fixtures. Intentional design changes may require reviewed adjustments to the comparison policy. All normal catalogue records remain subject to schema and link checks. No publication is triggered by tests.

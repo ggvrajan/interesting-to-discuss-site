@@ -1,0 +1,42 @@
+{
+  "real-yields": [
+    {
+      "label": "Federal Reserve monetary policy",
+      "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+    },
+    {
+      "label": "FRED 10-year inflation-indexed Treasury yield",
+      "url": "https://fred.stlouisfed.org/series/DFII10"
+    }
+  ],
+  "debt": [
+    {
+      "label": "Congressional Budget Office",
+      "url": "https://www.cbo.gov/"
+    },
+    {
+      "label": "US Treasury fiscal data",
+      "url": "https://fiscaldata.treasury.gov/"
+    }
+  ],
+  "world": [
+    {
+      "label": "IMF data and research",
+      "url": "https://www.imf.org/"
+    },
+    {
+      "label": "US Treasury international capital data",
+      "url": "https://home.treasury.gov/data/treasury-international-capital-tic-system"
+    }
+  ],
+  "buyers": [
+    {
+      "label": "World Gold Council, Gold Demand Trends",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends"
+    },
+    {
+      "label": "Treasury International Capital data",
+      "url": "https://home.treasury.gov/data/treasury-international-capital-tic-system"
+    }
+  ]
+}

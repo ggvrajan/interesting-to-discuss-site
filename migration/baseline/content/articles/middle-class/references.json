@@ -1,0 +1,76 @@
+{
+  "definition": [
+    {
+      "label": "OECD (2019), Under Pressure: The Squeezed Middle Class",
+      "url": "https://doi.org/10.1787/689afed1-en"
+    }
+  ],
+  "risk": [
+    {
+      "label": "Jensen (2012), Do Labor Market Opportunities Affect Young Women's Work and Family Decisions?",
+      "url": "https://doi.org/10.1093/qje/qjs002"
+    },
+    {
+      "label": "Malmendier & Nagel (2011), Depression Babies",
+      "url": "https://doi.org/10.1093/qje/qjq004"
+    }
+  ],
+  "education": [
+    {
+      "label": "Lareau (2003), Unequal Childhoods",
+      "url": null
+    },
+    {
+      "label": "Gupta (2019), study of middle-class families in Dehradun",
+      "url": null
+    }
+  ],
+  "assets": [
+    {
+      "label": "RBI Household Finance Committee (2017), Report",
+      "url": null
+    },
+    {
+      "label": "Kaiser, Lusardi, Menkhoff & Urban (2022), Financial education affects financial knowledge and downstream behaviors",
+      "url": "https://doi.org/10.1016/j.jfineco.2021.09.022"
+    }
+  ],
+  "society": [
+    {
+      "label": "Chetty et al. (2022), Social capital I",
+      "url": "https://doi.org/10.1038/s41586-022-04996-4"
+    },
+    {
+      "label": "Mani et al. (2013), Poverty impedes cognitive function",
+      "url": "https://doi.org/10.1126/science.1238041"
+    }
+  ],
+  "mobility": [
+    {
+      "label": "OECD (2018), A Broken Social Elevator",
+      "url": "https://doi.org/10.1787/9789264301085-en"
+    },
+    {
+      "label": "Asher, Novosad & Rafkin (2024), intergenerational educational mobility in India",
+      "url": null
+    },
+    {
+      "label": "ILO (2025), Generative AI and Jobs",
+      "url": null
+    }
+  ],
+  "freedom": [
+    {
+      "label": "Killingsworth, Kahneman & Mellers (2023), Income and emotional well-being",
+      "url": "https://doi.org/10.1073/pnas.2208661120"
+    },
+    {
+      "label": "Ryan & Deci, Self-determination theory",
+      "url": "https://selfdeterminationtheory.org/"
+    },
+    {
+      "label": "Amartya Sen, Development as Freedom",
+      "url": null
+    }
+  ]
+}
