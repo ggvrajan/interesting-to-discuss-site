@@ -159,7 +159,7 @@ try{
  for(const [name,bytes] of [["bad.js","bad"],["bad.webp","not a webp"],["bad.svg","<svg/>"],["site.css","@import 'https://example.com';"]]){
   const p=path.join(temp,name);fs.writeFileSync(p,bytes);assert.throws(()=>validateAssets(temp),/Asset security policy/);fs.unlinkSync(p);
  }
- fs.symlink(path.join(root,"docs/assets/channel-logo.webp"),path.join(temp,"link.webp"));
+ fs.symlinkSync(path.join(root,"docs/assets/channel-logo.webp"),path.join(temp,"link.webp"));
  assert.throws(()=>validateAssets(temp),/Asset security policy/);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
 console.log("E4 static security and unsafe asset regression tests passed");
