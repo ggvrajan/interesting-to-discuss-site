@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "article_id": "middle-class",
+  "original_path": "docs/middle-class.html",
+  "source_blob_sha": "9aebb5926005b01a7d60b42c7f0605b0e093fbed",
+  "main_open": "<main id=\"main\" class=\"shell\">",
+  "main_close": "</main>",
+  "main_layout": "<section class=\"article-intro editorial-intro\"><a class=\"more\" href=\"index.html#series\">← All series</a><p class=\"eyebrow\">Research essay · Adapted from the final video narration</p><h1>The Middle-Class Paradox</h1><p class=\"lead\">Money, education, society and the pursuit of freedom: a comparative exploration of economic security and human choices.</p><a class=\"primary watch-link\" href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">▶ Watch the channel on YouTube ↗</a><div class=\"related-topics\"><span>Filed under</span><a href=\"topics.html#science-mathematics\">Science &amp; mathematics</a><a href=\"topics.html#education\">Education</a><a href=\"topics.html#economics-finance\">Economics &amp; finance</a><a href=\"topics.html#society\">Society</a><a href=\"topics.html#technology-ai\">Technology &amp; AI</a></div><p class=\"note\">Written adaptation of our video research. Figures are historical or illustrative where identified; source links and named references accompany the relevant sections.</p></section><div class=\"reading-layout\"><nav class=\"contents\" aria-label=\"Article contents\"><h2>In this essay</h2><a href=\"#definition\"><span>01</span>The middle-class paradox: income is not freedom</a><a href=\"#cities\"><span>02</span>Purchasing power and six professional lives</a><a href=\"#risk\"><span>03</span>Risk-bearing capacity, entrepreneurship and inherited beliefs</a><a href=\"#education\"><span>04</span>Education as inheritance and positional competition</a><a href=\"#assets\"><span>05</span>Savings, inflation and consumption</a><a href=\"#society\"><span>06</span>Social networks, uncertainty and caregiving</a><a href=\"#mobility\"><span>07</span>Social mobility, inheritance and technological change</a><a href=\"#freedom\"><span>08</span>Money, happiness and the pursuit of freedom</a></nav><article class=\"essay\">{{SECTION:definition}}{{SECTION:cities}}{{SECTION:risk}}{{SECTION:education}}{{SECTION:assets}}{{SECTION:society}}{{SECTION:mobility}}{{SECTION:freedom}}<p class=\"endnote\">Continue the discussion on our <a href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">official YouTube channel</a>.</p></article></div>",
+  "sections": [
+    {
+      "id": "definition",
+      "title": "The middle-class paradox: income is not freedom",
+      "topics": [
+        "economics-finance",
+        "society"
+      ],
+      "figures": [
+        "definition-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"definition\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 01</p><h2>The middle-class paradox: income is not freedom</h2><p>Many households study, work, save and educate their children, yet their caution is often dismissed as a middle-class mentality. A more useful starting point is to ask what constraints shape their decisions. A professional with dependants, a housing loan and three months of savings cannot evaluate an entrepreneurial opportunity in the same way as someone with years of reserves.</p><p>The OECD defines middle-income households relative to national median disposable household income, adjusted for household size. But income, assets, debt, obligations and identity are separate dimensions. A household with a modest salary and inherited housing may have more financial resilience than a higher-earning household with heavy commitments.</p><p>The central hypothesis of this essay is that many behaviours associated with the middle class are adaptations to conditional economic security. This is an editorial synthesis, not a universal psychological law.</p>{{FIGURE:definition-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://doi.org/10.1787/689afed1-en\">OECD (2019), Under Pressure: The Squeezed Middle Class</a></li></ul></aside></section>"
+    },
+    {
+      "id": "cities",
+      "title": "Purchasing power and six professional lives",
+      "topics": [
+        "science-mathematics",
+        "economics-finance",
+        "society"
+      ],
+      "figures": [
+        "cities-1"
+      ],
+      "reference_blocks": 0,
+      "fragment": "<section id=\"cities\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 02</p><h2>Purchasing power and six professional lives</h2><p>Consider six hypothetical professionals in New York, London, Shanghai, Mumbai, São Paulo and Johannesburg. They have comparable experience, a spouse, a school-going child and rented housing, but live in very different labour and consumption markets.</p><p>The documentary models indicative incomes of $132,000 in New York, $100,000 in London, $40,000 in Shanghai and Johannesburg, and approximately $20,000 in Mumbai and São Paulo. A lifestyle costing $100,000 in New York is modelled at $80,000 in London, $32,000 in Shanghai, $28,000 in São Paulo or Johannesburg, and $23,000 in Mumbai. These are approximate local cost comparisons, not official city-level PPP measures or observed salaries.</p><p>If a New York household's annual lifestyle budget is $80,000, the model scales other budgets using the cost indices. The same education and experience can then produce very different financial buffers. These rounded illustrations should not be interpreted as exact reproductions of the underlying budget spreadsheet.</p><p>Access to an international market can reverse some comparisons. A consultant earning the same dollar income in a lower-cost city may save more than a colleague in a higher-cost city. That possibility depends on actual access to clients, taxation, business risk and living expenses.</p>{{FIGURE:cities-1}}</section>"
+    },
+    {
+      "id": "risk",
+      "title": "Risk-bearing capacity, entrepreneurship and inherited beliefs",
+      "topics": [
+        "economics-finance",
+        "society"
+      ],
+      "figures": [
+        "risk-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"risk\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 03</p><h2>Risk-bearing capacity, entrepreneurship and inherited beliefs</h2><p>Risk tolerance is psychological; the ability to absorb loss is economic. A stable salary, retirement provision and predictable cash flow have real value. Celebrating successful entrepreneurs while overlooking those who failed creates survivorship bias. Employment is not inherently inferior to business ownership.</p><p>Robert Jensen's 2012 field experiment on recruitment assistance in rural India shows that new employment opportunities can change education, work and family decisions. Malmendier and Nagel’s research on lifetime financial experience suggests that past market conditions can influence risk-taking. Beliefs acquired during insecurity may persist after circumstances improve.</p><p>The documentary proposes a psychological adaptation lag: wealth and beliefs may adjust at different rates. It is an interpretation of the evidence rather than a separately validated universal construct.</p>{{FIGURE:risk-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://doi.org/10.1093/qje/qjs002\">Jensen (2012), Do Labor Market Opportunities Affect Young Women's Work and Family Decisions?</a></li><li><a href=\"https://doi.org/10.1093/qje/qjq004\">Malmendier &amp; Nagel (2011), Depression Babies</a></li></ul></aside></section>"
+    },
+    {
+      "id": "education",
+      "title": "Education as inheritance and positional competition",
+      "topics": [
+        "education",
+        "society"
+      ],
+      "figures": [
+        "education-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"education\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 04</p><h2>Education as inheritance and positional competition</h2><p>For families without substantial transferable wealth, education can become an accessible form of inheritance. Bourdieu's cultural capital explains why institutional familiarity, language and social knowledge matter alongside money. Lareau’s Unequal Childhoods examines how parenting practices can help children navigate institutions. Gupta’s study of middle-class families in Dehradun also highlights differences in the ability to translate aspirations into educational advantage.</p><p>Competitive examinations introduce a distinction between learning more and ranking higher. Imagine three equally capable students competing for one seat. Each family spends $1,000; after one increases spending to $3,000, the others follow. Total expenditure triples while capacity remains one seat. If each benefits equally, relative ranking need not change.</p><p>This is not an argument against tutoring. Private teaching can genuinely develop knowledge. It is an argument for distinguishing intellectual development from positional competition. Economic security may also give a student time to pursue research rather than a career offering an immediate salary.</p>{{FIGURE:education-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li>Lareau (2003), Unequal Childhoods</li><li>Gupta (2019), study of middle-class families in Dehradun</li></ul></aside></section>"
+    },
+    {
+      "id": "assets",
+      "title": "Savings, inflation and consumption",
+      "topics": [
+        "science-mathematics",
+        "economics-finance",
+        "society"
+      ],
+      "figures": [
+        "assets-1",
+        "assets-2"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"assets\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 05</p><h2>Savings, inflation and consumption</h2><p>Historical research cited by the RBI's Household Finance Committee in 2017 found Indian household wealth concentrated in real estate and gold. The numbers are historical household data, not a current portfolio recommendation or a survey specifically of the middle class.</p><p>Housing provides shelter and inheritance, gold may serve cultural and liquidity functions, and deposits offer predictable nominal returns. Yet nominal security is not identical to real security: a deposit earning 3% while inflation averages 5% for 20 years grows nominally by about 81%, but retains only about 68% of its initial purchasing power.</p><p>Consumption may provide enjoyment or signal status. Veblen’s conspicuous consumption and research on visible expenditure help explain why the same purchase can have different social significance. A promotion accompanied by growing recurring expenditure may add little financial freedom. Debt may finance productive opportunities, but also shortens the runway available when income stops.</p>{{FIGURE:assets-1}}{{FIGURE:assets-2}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li>RBI Household Finance Committee (2017), Report</li><li><a href=\"https://doi.org/10.1016/j.jfineco.2021.09.022\">Kaiser, Lusardi, Menkhoff &amp; Urban (2022), Financial education affects financial knowledge and downstream behaviors</a></li></ul></aside></section>"
+    },
+    {
+      "id": "society",
+      "title": "Social networks, uncertainty and caregiving",
+      "topics": [
+        "society"
+      ],
+      "figures": [
+        "society-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"society\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 06</p><h2>Social networks, uncertainty and caregiving</h2><p>Society is not simply a source of expensive expectations. It can create mentorship, information and opportunity. Chetty and colleagues' 2022 work on social capital found associations between cross-class economic connectedness and upward mobility in the United States. This does not establish that any particular friendship causes wealth.</p><p>Financial concerns may occupy attention. Research on scarcity and cognitive performance reports associations, but the literature is mixed and much of it concerns poverty rather than the middle class. Education and other circumstances may account for part of the observed relationship.</p><p>Healthcare systems, insurance and unemployment protections change the level of private savings required to face an emergency. Caregiving can also alter career choices. A household's total income does not guarantee equal financial autonomy for its members. Individual well-being depends on obligations, institutions and the distribution of resources.</p>{{FIGURE:society-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://doi.org/10.1038/s41586-022-04996-4\">Chetty et al. (2022), Social capital I</a></li><li><a href=\"https://doi.org/10.1126/science.1238041\">Mani et al. (2013), Poverty impedes cognitive function</a></li></ul></aside></section>"
+    },
+    {
+      "id": "mobility",
+      "title": "Social mobility, inheritance and technological change",
+      "topics": [
+        "science-mathematics",
+        "education",
+        "economics-finance",
+        "society",
+        "technology-ai"
+      ],
+      "figures": [
+        "mobility-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"mobility\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 07</p><h2>Social mobility, inheritance and technological change</h2><p>Industrialisation, commerce, professional employment and public administration helped produce different middle classes across countries. In India, colonial administration, public-sector expansion and the 1991 reforms changed the opportunities available to successive generations. Historical barriers and social networks mean that equal qualifications need not imply equal starting conditions.</p><p>Consider two people investing $10,000 at the end of each year for 30 years, earning a hypothetical 5% real return. One starts with nothing; the other inherits $100,000. The first ends with about $664,000; the second with about $1.096 million. The example isolates the compounding advantage of inheritance; actual returns and circumstances vary.</p><p>Generative AI adds another source of uncertainty. Occupational exposure does not mean job elimination. Education that develops reasoning, adaptability and creativity may help people navigate changes rather than simply qualify for today's occupations.</p>{{FIGURE:mobility-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://doi.org/10.1787/9789264301085-en\">OECD (2018), A Broken Social Elevator</a></li><li>Asher, Novosad &amp; Rafkin (2024), intergenerational educational mobility in India</li><li>ILO (2025), Generative AI and Jobs</li></ul></aside></section>"
+    },
+    {
+      "id": "freedom",
+      "title": "Money, happiness and the pursuit of freedom",
+      "topics": [
+        "economics-finance",
+        "society"
+      ],
+      "figures": [
+        "freedom-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"freedom\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 08</p><h2>Money, happiness and the pursuit of freedom</h2><p>Money matters: it can reduce deprivation and make choices possible. But possessing wealth, experiencing economic security and feeling psychologically secure are different things. Research by Killingsworth, Kahneman and Mellers in 2023 suggests that the income–well-being relationship differs across individuals, rather than ending at a universal threshold.</p><p>Self-determination theory identifies autonomy, competence and relatedness as important psychological needs. Amartya Sen’s capability approach asks what people are genuinely able to do and become, rather than only what they own. A highly paid job can reduce time autonomy; education can become purely competitive; social acceptance can impose costly expectations.</p><p>The proposed middle-class paradox is not that security is bad. It is that strategies for protecting security can become restrictive when circumstances change. The objective is to preserve the wisdom in inherited beliefs while reassessing constraints that no longer serve their purpose. Financial advancement is most meaningful when it expands the freedom to live a consciously chosen life.</p>{{FIGURE:freedom-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://doi.org/10.1073/pnas.2208661120\">Killingsworth, Kahneman &amp; Mellers (2023), Income and emotional well-being</a></li><li><a href=\"https://selfdeterminationtheory.org/\">Ryan &amp; Deci, Self-determination theory</a></li><li>Amartya Sen, Development as Freedom</li></ul></aside></section>"
+    }
+  ]
+}

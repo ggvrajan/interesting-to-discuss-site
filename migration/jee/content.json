@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "article_id": "jee",
+  "original_path": "docs/jee.html",
+  "source_blob_sha": "155f0ba8dd92679f19d67fb5efe098ab85a37ec6",
+  "main_open": "<main id=\"main\" class=\"shell\">",
+  "main_close": "</main>",
+  "main_layout": "<section class=\"article-intro editorial-intro\"><a class=\"more\" href=\"index.html#series\">← All series</a><p class=\"eyebrow\">Research essay · 5 December 2026 snapshot</p><h1>Understanding the Joint Entrance Examination</h1><p class=\"lead\">History, institutional quality, competition, assessment, preparation and admission: a research-based guide for students and families.</p><a class=\"primary watch-link\" href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">▶ Watch the channel on YouTube ↗</a><div class=\"related-topics\"><span>Filed under</span><a href=\"topics.html#science-mathematics\">Science &amp; mathematics</a><a href=\"topics.html#education\">Education</a><a href=\"topics.html#society\">Society</a><a href=\"topics.html#technology-ai\">Technology &amp; AI</a></div><p class=\"note\">Written adaptation of our video research. Figures are historical or illustrative where identified; source links and named references accompany the relevant sections.</p></section><div class=\"reading-layout\"><nav class=\"contents\" aria-label=\"Article contents\"><h2>In this essay</h2><a href=\"#history\"><span>01</span>The history of IITs, NITs and IIITs in India</a><a href=\"#quality\"><span>02</span>Evaluating institutional quality and outcomes</a><a href=\"#evolution\"><span>03</span>Evolution of the Joint Entrance Examination</a><a href=\"#competition\"><span>04</span>Competition dynamics and capacity analysis</a><a href=\"#scores\"><span>05</span>Understanding scores, percentiles and cutoffs</a><a href=\"#preparation\"><span>06</span>Preparation frameworks and exam architecture</a><a href=\"#eligibility\"><span>07</span>Eligibility rules, syllabi and quotas</a><a href=\"#counselling\"><span>08</span>Counselling, seat allocation and vacancies</a></nav><article class=\"essay\">{{SECTION:history}}{{SECTION:quality}}{{SECTION:evolution}}{{SECTION:competition}}{{SECTION:scores}}{{SECTION:preparation}}{{SECTION:eligibility}}{{SECTION:counselling}}<p class=\"endnote\">Continue the discussion on our <a href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">official YouTube channel</a>.</p></article></div>",
+  "sections": [
+    {
+      "id": "history",
+      "title": "The history of IITs, NITs and IIITs in India",
+      "topics": [
+        "education",
+        "technology-ai"
+      ],
+      "figures": [
+        "history-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"history\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 01</p><h2>The history of IITs, NITs and IIITs in India</h2><p>Engineering education in India preceded the entrance examination by more than a century. Roorkee’s engineering institution dates to 1847, while the Indian Institute of Science was established in 1909 to develop scientific research capability. The 1945 Sarkar Committee helped frame the vision of higher technical institutions for an independent India.</p><p>The first IIT opened at Kharagpur in 1951. Bombay followed in 1958, Madras and Kanpur in 1959, and Delhi in 1961. International partnerships contributed to their development. Later expansion brought the IIT system to 23 institutions, including established institutions that acquired IIT status.</p><p>The NITs grew from the Regional Engineering Colleges, with upgrades during 2002–2006. IIITs emerged in response to demand for computing and information technology, with a public–private partnership expansion approved in 2010. These systems have overlapping missions, but their histories and areas of expertise differ. Institutional type is not an absolute hierarchy of quality.</p><p>JoSAA's 2026 participating institutions represent only one part of Indian higher education. IISERs, NISER, BITS and other universities offer additional admission pathways. Students should assess programmes and requirements rather than assume JEE is the only route to science or engineering.</p>{{FIGURE:history-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://iitsystem.ac.in/history\">Council of IITs — history</a></li><li><a href=\"https://cag.gov.in/en/audit-report/details/2284\">CAG NIT performance audit</a></li><li><a href=\"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=68209\">PIB — IIIT expansion</a></li><li><a href=\"https://josaa.nic.in/\">JoSAA</a></li></ul></aside></section>"
+    },
+    {
+      "id": "quality",
+      "title": "Evaluating institutional quality and outcomes",
+      "topics": [
+        "education",
+        "society",
+        "technology-ai"
+      ],
+      "figures": [
+        "quality-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"quality\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 02</p><h2>Evaluating institutional quality and outcomes</h2><p>Prestige is a reputation, while Institution of National Importance is a statutory designation. Neither alone measures the quality of an individual programme. Faculty, laboratory resources, academic autonomy, peers, alumni networks, internships and graduate outcomes all shape educational opportunity.</p><p>A crucial distinction is between selection and value added. An institution that admits exceptionally strong students may graduate exceptionally strong students even if its educational contribution varies. Sheetal Sekhri’s 2020 study found an earnings advantage but no detectable exit-score gain in the elite public colleges studied; those colleges were not JEE institutions. Research by Choudhury, Ganguli and Gaulé on IIT access and migration provides evidence of a different outcome: international educational mobility.</p><p>An applicant must also consider branch preference, affordability, relocation, mental well-being and academic fit. Institutional access can expand opportunities without guaranteeing a salary, career or personal outcome.</p>{{FIGURE:quality-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.nirfindia.org/Home/About\">NIRF framework</a></li><li><a href=\"https://doi.org/10.1257/app.20140105\">Sekhri (2020), Prestige Matters</a></li><li><a href=\"https://doi.org/10.1016/j.jdeveco.2023.103120\">Choudhury, Ganguli &amp; Gaulé (2023)</a></li></ul></aside></section>"
+    },
+    {
+      "id": "evolution",
+      "title": "Evolution of the Joint Entrance Examination",
+      "topics": [
+        "education"
+      ],
+      "figures": [
+        "evolution-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"evolution\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 03</p><h2>Evolution of the Joint Entrance Examination</h2><p>The common IIT entrance examination began in 1961. A 2010 IIT committee report recorded approximately 15,000 candidates for around 700 intake places across four IITs, including first- and second-year entry. Early written examinations were progressively redesigned, with subject changes and later objective screening.</p><p>In 2002, AIEEE established a separate national admission route. The 2006 IIT-JEE reforms removed the separate screening stage. In 2013, Main replaced AIEEE and became the screening gateway for Advanced, which retained the IIT entrance examination lineage. JoSAA introduced unified counselling in 2015; Advanced moved fully to computer-based testing in 2018, and NTA took responsibility for Main in 2019.</p><p>These changes reflect administrative scale, evaluation methods and admission policy. Changes in format do not by themselves establish whether the examination has become easier or more difficult.</p>{{FIGURE:evolution-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.cse.iitk.ac.in/users/hk/ff/jeeChange.pdf\">2010 IIT committee report</a></li><li><a href=\"https://nta.gov.in/exams/jee/\">NTA JEE overview</a></li><li><a href=\"https://jeeadv.ac.in/archive.html\">JEE Advanced archive</a></li></ul></aside></section>"
+    },
+    {
+      "id": "competition",
+      "title": "Competition dynamics and capacity analysis",
+      "topics": [
+        "science-mathematics",
+        "education",
+        "society"
+      ],
+      "figures": [
+        "competition-1",
+        "competition-2"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"competition\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 04</p><h2>Competition dynamics and capacity analysis</h2><p>Competition depends on demand relative to capacity, not simply the number of institutions. Counting unique candidates is essential because Main candidates may appear in more than one session. The documentary's 2026 research records approximately 15.38 lakh unique Main Paper 1 candidates and 67,323 offered JoSAA seats. The corresponding capacity ratio is about 4.38%, or one seat per 23 candidates; IIT capacity relative to Main participation is about 1.22%. These are aggregate ratios, not individual probabilities.</p><p>Advanced is a distinct stage. In 2026, around 1.80 lakh appeared in both papers and 56,880 qualified, compared with 18,826 offered IIT seats. Qualification does not itself confer admission.</p><p>From 2022 to 2026, Main participation grew by about 70% while JoSAA capacity grew by about 24%. Expansion in absolute seats can therefore coexist with increasingly intense competition. Preferences for particular programmes and eligibility constraints further complicate the picture.</p>{{FIGURE:competition-1}}{{FIGURE:competition-2}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420809492136.pdf\">NTA Main 2026 results (original source)</a></li><li><a href=\"https://josaa.nic.in/seat-matrix/\">JoSAA seat matrix</a></li><li><a href=\"https://jeeadv.ac.in/documents/Result2026PressRelease.pdf\">Advanced 2026 result release</a></li><li><a href=\"https://engineering.careers360.com/articles/josaa-2026-seat-matrix-4470-new-seats-added-iits-nits-iiits-gftis\">Reported 2026 seat matrix totals</a></li></ul></aside></section>"
+    },
+    {
+      "id": "scores",
+      "title": "Understanding scores, percentiles and cutoffs",
+      "topics": [
+        "science-mathematics",
+        "education"
+      ],
+      "figures": [
+        "scores-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"scores\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 05</p><h2>Understanding scores, percentiles and cutoffs</h2><p>Marks measure performance against the maximum possible score. A percentile instead measures relative performance: the NTA shift percentile is 100 times the fraction of candidates scoring at or below a given raw score in that shift. A mark of 180/300 is 60%, but it may correspond to a 95 percentile in a hypothetical shift.</p><p>Different shifts may yield different raw marks at the same percentile. For candidates appearing in two Main sessions, the better total NTA score is used, not a combination of the best subject scores across sessions. A rough national rank estimate of 1 + N(1 − p/100) assumes a national percentile; applying it to a shift percentile is only illustrative.</p><p>Main screening cutoffs for Advanced, Advanced qualifying marks and JoSAA closing ranks measure different things. In 2026, the Advanced common rank list required an aggregate of 92/360 and at least eight marks in each subject, as recorded in the storyboard. An admission closing rank is specific to a programme, category, gender pool, quota and round.</p>{{FIGURE:scores-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://jeemain.nta.nic.in/\">NTA official JEE portal</a></li><li><a href=\"https://jeeadv.ac.in/reports.html\">Advanced results and annual reports</a></li><li><a href=\"https://josaa.nic.in/or-cr/\">JoSAA opening and closing ranks</a></li></ul></aside></section>"
+    },
+    {
+      "id": "preparation",
+      "title": "Preparation frameworks and exam architecture",
+      "topics": [
+        "science-mathematics",
+        "education"
+      ],
+      "figures": [
+        "preparation-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"preparation\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 06</p><h2>Preparation frameworks and exam architecture</h2><p>Preparation is not simply the accumulation of study hours. A useful cycle is conceptual understanding, worked examples, independent problem solving, unfamiliar applications, timed testing and error analysis followed by retesting. Dunlosky and colleagues’ 2013 review supports practice testing and distributed study as general learning techniques; it does not prescribe a JEE-specific rank formula.</p><p>Main’s published 2027 format in the original research contains 75 questions, 60 multiple-choice and 15 numerical, carrying 300 marks. Under ordinary scoring, four marks are awarded for a correct answer and one deducted for an incorrect answer. Advanced has two compulsory papers with variable section-specific instructions and formats.</p><p>The example of 40 correct answers, 10 incorrect and 25 unattempted produces 150 marks. A student's progress should be monitored through accuracy, independent reasoning, retention and comparable benchmark tests rather than raw marks on tests of changing difficulty.</p>{{FIGURE:preparation-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html\">Dunlosky et al. learning techniques review</a></li><li><a href=\"https://jeemain.nta.nic.in/\">NTA examination bulletin portal</a></li><li><a href=\"https://jeeadv.ac.in/archive.html\">Advanced question archive</a></li></ul></aside></section>"
+    },
+    {
+      "id": "eligibility",
+      "title": "Eligibility rules, syllabi and quotas",
+      "topics": [
+        "education",
+        "society"
+      ],
+      "figures": [
+        "eligibility-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"eligibility\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 07</p><h2>Eligibility rules, syllabi and quotas</h2><p>Eligibility to sit an examination, eligibility for a rank list and eligibility for admission are separate requirements. Main and Advanced also have overlapping but distinct syllabi and examination patterns. A student should use the official documents for their examination year rather than an old textbook or a previous year's counselling guide.</p><p>Open seats can be obtained on merit by eligible candidates across categories. Under the standard central distribution, OBC-NCL, SC, EWS and ST reservations coexist with open seats; disability reservation is horizontal. Actual programme matrices can differ through rounding and allocation rules.</p><p>Most NITs have home-state and other-state pools, with exceptions. IITs do not ordinarily use home-state quotas. Female-only supernumerary seats address representation and are distinct from conventional category reservations. The research snapshot is 5 December 2026; verify current documents before applying.</p>{{FIGURE:eligibility-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://jeeadv.ac.in/eligibility.html\">Advanced official eligibility</a></li><li><a href=\"https://jeemain.nta.nic.in/document/syllabus-2027/\">Main 2027 syllabus</a></li><li><a href=\"https://josaa.nic.in/information-bulletin/\">JoSAA business rules</a></li></ul></aside></section>"
+    },
+    {
+      "id": "counselling",
+      "title": "Counselling, seat allocation and vacancies",
+      "topics": [
+        "education"
+      ],
+      "figures": [
+        "counselling-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"counselling\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 08</p><h2>Counselling, seat allocation and vacancies</h2><p>A rank is an input into allocation, not the final result. JoSAA uses preferences, rank, eligibility and capacity to coordinate admission. Baswana and colleagues describe a deferred-acceptance-based matching method adapted to the complex Indian seat allocation system.</p><p>Candidates register and order programmes by genuine preference, receive an allotment if eligible, and complete payment and verification requirements. Freeze accepts the current allotment without an upgrade; Float seeks a higher preference across institutions; Slide seeks one within the same institution, subject to round rules.</p><p>Vacancies can persist despite large national demand because students prefer particular branches or locations, withdraw or fail to complete requirements. The 2026 tentative CSAB vacancy matrix reported in the research listed 15,423 NIT-plus vacancies before special rounds. This was not a final unfilled-seat count, and ordinary CSAB rounds do not refill IIT seats.</p><p>The useful conclusion for families is to evaluate alternatives systematically. An examination result is not a measure of a student's worth.</p>{{FIGURE:counselling-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://josaa.nic.in/information-bulletin/\">JoSAA business rules</a></li><li><a href=\"https://doi.org/10.1287/inte.2019.1007\">Baswana et al. (2019), Centralized Admissions</a></li><li><a href=\"https://csab.nic.in/document/tentative-seat-vacancy-for-csab-special-rounds-2026/\">CSAB tentative vacancy matrix</a></li></ul></aside></section>"
+    }
+  ]
+}

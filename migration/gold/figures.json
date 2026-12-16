@@ -1,0 +1,162 @@
+{
+  "landscape-1": {
+    "type": "flow",
+    "title": "Different actors, different objectives",
+    "caption": "Conceptual illustration.",
+    "steps": [
+      {
+        "label": "Investors",
+        "detail": "Yields & liquidity"
+      },
+      {
+        "label": "Households",
+        "detail": "Affordability & saving"
+      },
+      {
+        "label": "Central banks",
+        "detail": "Reserves & resilience"
+      }
+    ]
+  },
+  "real-yields-1": {
+    "type": "table",
+    "caption": "Illustrative calculation, not actual market data.",
+    "columns": [
+      "Nominal yield",
+      "Expected inflation",
+      "Approximate real yield"
+    ],
+    "rows": [
+      [
+        "5%",
+        "3%",
+        "2%"
+      ],
+      [
+        "5%",
+        "4%",
+        "1%"
+      ]
+    ]
+  },
+  "policy-1": {
+    "type": "flow",
+    "title": "Two competing risks",
+    "caption": "The relative risk depends on evidence and timing.",
+    "steps": [
+      {
+        "label": "Too little tightening",
+        "detail": "Persistent inflation"
+      },
+      {
+        "label": "Too much tightening",
+        "detail": "Weaker activity & employment"
+      }
+    ]
+  },
+  "debt-1": {
+    "type": "bar",
+    "title": "Hypothetical annual refinancing cost increase",
+    "unit": "USD billions",
+    "caption": "Assumes $7 trillion fully repriced; arithmetic illustration, not a fiscal forecast.",
+    "rows": [
+      {
+        "label": "+0.25 percentage points",
+        "value": "$17.5bn",
+        "width_percent": 25
+      },
+      {
+        "label": "+1 percentage point",
+        "value": "$70bn",
+        "width_percent": 100
+      }
+    ]
+  },
+  "world-1": {
+    "type": "flow",
+    "title": "The international monetary trilemma",
+    "caption": "All three cannot be fully maintained simultaneously; actual regimes may be intermediate.",
+    "steps": [
+      {
+        "label": "Fixed exchange rate",
+        "detail": "Currency stability"
+      },
+      {
+        "label": "Open capital flows",
+        "detail": "Capital mobility"
+      },
+      {
+        "label": "Independent policy",
+        "detail": "Domestic rate control"
+      }
+    ]
+  },
+  "buyers-1": {
+    "type": "flow",
+    "title": "Gold demand channels",
+    "caption": "Different demand sources need not move together.",
+    "steps": [
+      {
+        "label": "Official",
+        "detail": "Diversification"
+      },
+      {
+        "label": "Jewellery",
+        "detail": "Consumption & culture"
+      },
+      {
+        "label": "Bars / coins",
+        "detail": "Physical savings"
+      },
+      {
+        "label": "Funds",
+        "detail": "Portfolio exposure"
+      }
+    ]
+  },
+  "households-1": {
+    "type": "flow",
+    "title": "Policy transmission",
+    "caption": "Mechanism, not a quantified forecast.",
+    "steps": [
+      {
+        "label": "Rates & expectations",
+        "detail": "Funding conditions"
+      },
+      {
+        "label": "Businesses",
+        "detail": "Investment & hiring"
+      },
+      {
+        "label": "Households",
+        "detail": "Debt, saving & consumption"
+      }
+    ]
+  },
+  "scenarios-1": {
+    "type": "table",
+    "caption": "Conditional framework adapted from the research draft; not investment advice.",
+    "columns": [
+      "Scenario",
+      "Evidence to watch"
+    ],
+    "rows": [
+      [
+        "Persistent inflation",
+        "Inflation expectations, real yields"
+      ],
+      [
+        "Cooling economy",
+        "Employment, credit, inflation"
+      ],
+      [
+        "Supply shock",
+        "Commodity prices, output"
+      ],
+      [
+        "Financial stress",
+        "Liquidity, refinancing, credit spreads"
+      ]
+    ]
+  }
+}

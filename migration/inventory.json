@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "articles": [
+    {
+      "id": "jee",
+      "chapters": 8,
+      "figures": 9,
+      "bar": 4,
+      "flow": 3,
+      "table": 2,
+      "reference_blocks": 8,
+      "roundtrip": true
+    },
+    {
+      "id": "gold",
+      "chapters": 8,
+      "figures": 8,
+      "bar": 1,
+      "flow": 5,
+      "table": 2,
+      "reference_blocks": 4,
+      "roundtrip": true
+    },
+    {
+      "id": "middle-class",
+      "chapters": 8,
+      "figures": 9,
+      "bar": 3,
+      "flow": 4,
+      "table": 2,
+      "reference_blocks": 7,
+      "roundtrip": true
+    }
+  ],
+  "totals": {
+    "chapters": 24,
+    "figures": 26,
+    "bar": 8,
+    "flow": 12,
+    "table": 6,
+    "reference_blocks": 19,
+    "topic_associations": 47
+  }
+}

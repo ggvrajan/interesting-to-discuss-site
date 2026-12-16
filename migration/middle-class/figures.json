@@ -1,0 +1,213 @@
+{
+  "definition-1": {
+    "type": "flow",
+    "title": "Four dimensions of economic security",
+    "caption": "Conceptual framework from the documentary.",
+    "steps": [
+      {
+        "label": "Income",
+        "detail": "Recurring resources"
+      },
+      {
+        "label": "Assets",
+        "detail": "Accumulated buffer"
+      },
+      {
+        "label": "Obligations",
+        "detail": "Debt & dependants"
+      },
+      {
+        "label": "Freedom",
+        "detail": "Feasible choices"
+      }
+    ]
+  },
+  "cities-1": {
+    "type": "bar",
+    "title": "Illustrative local cost index",
+    "unit": "New York = 100",
+    "caption": "Rounded hypothetical inputs from the original narration, not official PPP data.",
+    "rows": [
+      {
+        "label": "New York",
+        "value": "100",
+        "width_percent": 100
+      },
+      {
+        "label": "London",
+        "value": "80",
+        "width_percent": 80
+      },
+      {
+        "label": "Shanghai",
+        "value": "32",
+        "width_percent": 32
+      },
+      {
+        "label": "Mumbai",
+        "value": "23",
+        "width_percent": 23
+      },
+      {
+        "label": "São Paulo",
+        "value": "28",
+        "width_percent": 28.000000000000004
+      },
+      {
+        "label": "Johannesburg",
+        "value": "28",
+        "width_percent": 28.000000000000004
+      }
+    ]
+  },
+  "risk-1": {
+    "type": "flow",
+    "title": "Circumstances and choices",
+    "caption": "Proposed feedback mechanism; neither direction is inevitable.",
+    "steps": [
+      {
+        "label": "Experience",
+        "detail": "Shapes expectations"
+      },
+      {
+        "label": "Beliefs",
+        "detail": "Shape decisions"
+      },
+      {
+        "label": "Decisions",
+        "detail": "Change resources"
+      },
+      {
+        "label": "Resources",
+        "detail": "Alter future options"
+      }
+    ]
+  },
+  "education-1": {
+    "type": "table",
+    "caption": "A hypothetical illustration of positional competition, not observed expenditure.",
+    "columns": [
+      "Illustrative scenario",
+      "Total preparation spending",
+      "Seats"
+    ],
+    "rows": [
+      [
+        "Three families × $1,000",
+        "$3,000",
+        "1"
+      ],
+      [
+        "Three families × $3,000",
+        "$9,000",
+        "1"
+      ]
+    ]
+  },
+  "assets-1": {
+    "type": "bar",
+    "title": "Historical Indian household asset composition",
+    "unit": "Share (%)",
+    "caption": "RBI Household Finance Committee, 2017; historical survey estimates as cited in the documentary.",
+    "rows": [
+      {
+        "label": "Real estate",
+        "value": "77%",
+        "width_percent": 100
+      },
+      {
+        "label": "Gold",
+        "value": "11%",
+        "width_percent": 14.285714285714285
+      },
+      {
+        "label": "Other physical",
+        "value": "7%",
+        "width_percent": 9.090909090909092
+      },
+      {
+        "label": "Financial",
+        "value": "5%",
+        "width_percent": 6.493506493506493
+      }
+    ]
+  },
+  "assets-2": {
+    "type": "table",
+    "caption": "Illustrative compounded rates; not an investment forecast.",
+    "columns": [
+      "20-year deposit example",
+      "Value index (initial = 100)"
+    ],
+    "rows": [
+      [
+        "Nominal value at 3%",
+        "181"
+      ],
+      [
+        "Purchasing power at 5% inflation",
+        "68"
+      ]
+    ]
+  },
+  "society-1": {
+    "type": "flow",
+    "title": "What shapes a household's buffer?",
+    "caption": "Conceptual illustration.",
+    "steps": [
+      {
+        "label": "Private resources",
+        "detail": "Savings & insurance"
+      },
+      {
+        "label": "Public systems",
+        "detail": "Healthcare & safety nets"
+      },
+      {
+        "label": "Care",
+        "detail": "Family responsibilities"
+      }
+    ]
+  },
+  "mobility-1": {
+    "type": "bar",
+    "title": "Equal saving, unequal starting wealth",
+    "unit": "Real end value, USD thousands",
+    "caption": "Hypothetical 5% annual real return; 30 end-of-year contributions of $10,000.",
+    "rows": [
+      {
+        "label": "No inheritance",
+        "value": "$664k",
+        "width_percent": 60.58394160583942
+      },
+      {
+        "label": "$100k inherited",
+        "value": "$1.096m",
+        "width_percent": 100
+      }
+    ]
+  },
+  "freedom-1": {
+    "type": "flow",
+    "title": "From resources to a life of choice",
+    "caption": "Editorial synthesis, not a validated causal model.",
+    "steps": [
+      {
+        "label": "Money",
+        "detail": "Economic security"
+      },
+      {
+        "label": "Education",
+        "detail": "Understanding & competence"
+      },
+      {
+        "label": "Society",
+        "detail": "Relationships & opportunity"
+      },
+      {
+        "label": "Freedom",
+        "detail": "Capabilities & autonomy"
+      }
+    ]
+  }
+}

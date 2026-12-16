@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "article_id": "gold",
+  "original_path": "docs/gold.html",
+  "source_blob_sha": "4898f3f4c57ab9af1bae9b3a4d66d7477f963706",
+  "main_open": "<main id=\"main\" class=\"shell\">",
+  "main_close": "</main>",
+  "main_layout": "<section class=\"article-intro editorial-intro\"><a class=\"more\" href=\"index.html#series\">← All series</a><p class=\"eyebrow\">Research essay · 28 November 2026 research draft</p><h1>Gold, the US dollar and Federal Reserve policy</h1><p class=\"lead\">How interest rates, currencies, government borrowing and different buyers interact in the global economy.</p><a class=\"primary watch-link\" href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">▶ Watch the channel on YouTube ↗</a><div class=\"related-topics\"><span>Filed under</span><a href=\"topics.html#science-mathematics\">Science &amp; mathematics</a><a href=\"topics.html#economics-finance\">Economics &amp; finance</a><a href=\"topics.html#technology-ai\">Technology &amp; AI</a></div><p class=\"note\">Written adaptation of our video research. Figures are historical or illustrative where identified; source links and named references accompany the relevant sections.</p></section><div class=\"reading-layout\"><nav class=\"contents\" aria-label=\"Article contents\"><h2>In this essay</h2><a href=\"#landscape\"><span>01</span>Introduction and macroeconomic landscape</a><a href=\"#real-yields\"><span>02</span>Federal Reserve policy and real yields</a><a href=\"#policy\"><span>03</span>Why economists disagree about monetary tightening</a><a href=\"#debt\"><span>04</span>The American debt problem</a><a href=\"#world\"><span>05</span>China, India, Japan, Europe and the Gulf</a><a href=\"#buyers\"><span>06</span>Who buys gold, and why?</a><a href=\"#households\"><span>07</span>Impact on businesses, households and artificial intelligence</a><a href=\"#scenarios\"><span>08</span>Four possible futures and a framework for monitoring evidence</a></nav><article class=\"essay\">{{SECTION:landscape}}{{SECTION:real-yields}}{{SECTION:policy}}{{SECTION:debt}}{{SECTION:world}}{{SECTION:buyers}}{{SECTION:households}}{{SECTION:scenarios}}<p class=\"endnote\">Continue the discussion on our <a href=\"https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA\">official YouTube channel</a>.</p></article></div>",
+  "sections": [
+    {
+      "id": "landscape",
+      "title": "Introduction and macroeconomic landscape",
+      "topics": [
+        "economics-finance"
+      ],
+      "figures": [
+        "landscape-1"
+      ],
+      "reference_blocks": 0,
+      "fragment": "<section id=\"landscape\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 01</p><h2>Introduction and macroeconomic landscape</h2><p>A trader may sell gold when real yields rise, while a central bank buys it to diversify reserves. Both can be acting rationally because their objectives differ. Gold therefore cannot be understood through a single variable or a single class of buyers.</p><p>The dollar's foreign-exchange value, domestic purchasing power and international reserve role are three separate concepts. The familiar dollar index is weighted toward particular currencies and should not be treated as the dollar's movement against every currency. A short price rebound need not establish a longer-term trend.</p><p>This essay is adapted from the research narration prepared on 28 November 2026, before the December Federal Reserve meeting. Its framework is explanatory, not an account of current market prices or subsequent policy decisions.</p>{{FIGURE:landscape-1}}</section>"
+    },
+    {
+      "id": "real-yields",
+      "title": "Federal Reserve policy and real yields",
+      "topics": [
+        "science-mathematics",
+        "economics-finance"
+      ],
+      "figures": [
+        "real-yields-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"real-yields\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 02</p><h2>Federal Reserve policy and real yields</h2><p>The Federal Reserve influences short-term funding conditions through its policy rate. Longer-term bond yields, mortgage costs and exchange rates also depend on expectations, risk and market conditions.</p><p>Gold does not pay contractual interest. Its opportunity cost may rise when inflation-adjusted bond returns rise. For small rates, the real yield is approximately the nominal yield minus expected inflation. A nominal yield of 5% and expected inflation of 3% imply a real yield of roughly 2%; if expected inflation rises to 4%, the real yield falls to roughly 1% even though the nominal yield has not changed.</p><p>Markets are forward-looking. A rate increase that is fully anticipated may have little independent effect compared with a surprise in the expected future path of policy. Gold can rise even during nominal tightening if real yields or other risks change sufficiently.</p>{{FIGURE:real-yields-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.federalreserve.gov/monetarypolicy.htm\">Federal Reserve monetary policy</a></li><li><a href=\"https://fred.stlouisfed.org/series/DFII10\">FRED 10-year inflation-indexed Treasury yield</a></li></ul></aside></section>"
+    },
+    {
+      "id": "policy",
+      "title": "Why economists disagree about monetary tightening",
+      "topics": [
+        "economics-finance"
+      ],
+      "figures": [
+        "policy-1"
+      ],
+      "reference_blocks": 0,
+      "fragment": "<section id=\"policy\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 03</p><h2>Why economists disagree about monetary tightening</h2><p>Persistent inflation may become embedded in wage and price expectations. Advocates of tighter policy argue that waiting can increase the eventual cost of adjustment. Others emphasise that monetary policy acts with a lag and that earlier increases may already be restraining spending and investment.</p><p>Demand-driven inflation and supply shocks are not identical. Higher interest rates cannot create additional oil supplies, though they can influence demand and limit second-round price pressures. The disagreement concerns the appropriate balance of risks, not whether inflation matters.</p><p>Forecasts from banks or investors are conditional views. Revisions may contain information about changing assumptions, but a price target is neither a guarantee nor evidence that a particular crisis is inevitable.</p>{{FIGURE:policy-1}}</section>"
+    },
+    {
+      "id": "debt",
+      "title": "The American debt problem",
+      "topics": [
+        "science-mathematics",
+        "economics-finance"
+      ],
+      "figures": [
+        "debt-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"debt\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 04</p><h2>The American debt problem</h2><p>The Treasury finances federal borrowing; the Federal Reserve conducts monetary policy; fiscal decisions are made through the legislative and executive process. An annual deficit is a flow, whereas public debt is a stock of accumulated obligations.</p><p>Rising interest rates affect new issuance and refinancing rather than repricing all existing fixed-rate obligations instantly. In a hypothetical example, refinancing $7 trillion at a rate 0.25 percentage points higher increases annual interest expenditure by $17.5 billion once repricing is complete. A one-point increase adds $70 billion.</p><p>Debt sustainability depends on borrowing costs, nominal growth and the primary balance. When effective interest rates exceed nominal growth, persistent primary deficits make stabilisation harder. Inflation may erode existing nominal obligations but can harm purchasing power and raise future borrowing costs.</p>{{FIGURE:debt-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.cbo.gov/\">Congressional Budget Office</a></li><li><a href=\"https://fiscaldata.treasury.gov/\">US Treasury fiscal data</a></li></ul></aside></section>"
+    },
+    {
+      "id": "world",
+      "title": "China, India, Japan, Europe and the Gulf",
+      "topics": [
+        "economics-finance"
+      ],
+      "figures": [
+        "world-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"world\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 05</p><h2>China, India, Japan, Europe and the Gulf</h2><p>Reserve diversification and domestic monetary policy address different objectives. China may support domestic credit while reallocating reserves towards gold. Such changes do not prove that every reduction in Treasury holdings financed gold purchases or that the dollar is being abandoned.</p><p>Gold and oil imports create foreign-currency demand for importers such as India. A stronger dollar can increase local-currency commodity costs even if the dollar price remains unchanged. Japan and other economies can intervene in exchange markets, but intervention uses finite reserves.</p><p>Oil exporters face different fiscal pressures from oil importers. The euro area shares monetary policy across national fiscal systems, while a currency pegged to the dollar constrains monetary divergence. The international monetary trilemma explains why fully fixed exchange rates, free capital movement and independent monetary policy cannot all coexist without constraint.</p>{{FIGURE:world-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.imf.org/\">IMF data and research</a></li><li><a href=\"https://home.treasury.gov/data/treasury-international-capital-tic-system\">US Treasury international capital data</a></li></ul></aside></section>"
+    },
+    {
+      "id": "buyers",
+      "title": "Who buys gold, and why?",
+      "topics": [
+        "economics-finance"
+      ],
+      "figures": [
+        "buyers-1"
+      ],
+      "reference_blocks": 1,
+      "fragment": "<section id=\"buyers\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 06</p><h2>Who buys gold, and why?</h2><p>Central banks may hold gold because outright holdings do not depend on another sovereign's promise to repay. Yet gold is volatile, earns no contractual interest and may need to be sold or pledged to meet a currency obligation. Reserve management is not identical to household investing.</p><p>Jewellery demand reflects income, culture and local prices; bar and coin demand reflects saving preferences; ETF flows reflect portfolio allocation; official demand reflects strategic reserve considerations. These categories can move in opposite directions during the same quarter.</p><p>Gold demand is therefore not a guaranteed floor under the market price. Changes in foreign Treasury holdings also require careful interpretation because holdings by location do not necessarily identify ultimate beneficial owners or motivations.</p>{{FIGURE:buyers-1}}<aside class=\"references\"><h3>Sources &amp; further reading</h3><ul><li><a href=\"https://www.gold.org/goldhub/research/gold-demand-trends\">World Gold Council, Gold Demand Trends</a></li><li><a href=\"https://home.treasury.gov/data/treasury-international-capital-tic-system\">Treasury International Capital data</a></li></ul></aside></section>"
+    },
+    {
+      "id": "households",
+      "title": "Impact on businesses, households and artificial intelligence",
+      "topics": [
+        "economics-finance",
+        "technology-ai"
+      ],
+      "figures": [
+        "households-1"
+      ],
+      "reference_blocks": 0,
+      "fragment": "<section id=\"households\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 07</p><h2>Impact on businesses, households and artificial intelligence</h2><p>Monetary tightening reaches businesses through financing costs, investment decisions and credit conditions. A firm with short-term debt may face a different adjustment from one with long-term fixed-rate borrowing. Exchange rates can help exporters but make imported inputs more expensive.</p><p>Artificial intelligence investment can increase demand for infrastructure and capital in the short run while potentially improving productivity over a longer horizon. Its net inflationary or disinflationary impact depends on the time frame, adoption and constraints.</p><p>For households, higher rates can raise loan payments and improve nominal deposit returns at the same time. Whether purchasing power improves depends on inflation. Savers, borrowers and households with different balance sheets respond differently to the same policy.</p>{{FIGURE:households-1}}</section>"
+    },
+    {
+      "id": "scenarios",
+      "title": "Four possible futures and a framework for monitoring evidence",
+      "topics": [
+        "economics-finance"
+      ],
+      "figures": [
+        "scenarios-1"
+      ],
+      "reference_blocks": 0,
+      "fragment": "<section id=\"scenarios\" class=\"essay-section\"><p class=\"eyebrow\">Chapter 08</p><h2>Four possible futures and a framework for monitoring evidence</h2><p>Rather than assigning certainty to a forecast, the research draft organises uncertainty into four conditional possibilities: persistent inflation with resilient growth; slowing growth and easing inflation; a supply-led inflation shock with weak activity; and financial or fiscal stress that changes demand for liquidity and safety.</p><p>Gold, exchange rates and bonds may respond differently in each case. A liquidity shock can even pressure assets that investors normally regard as defensive. No scenario is assigned a probability or a guaranteed price direction.</p><p>The useful approach is to monitor inflation expectations, employment, real yields, credit conditions, fiscal developments and reserve trends together. The story is about interacting economic mechanisms, not a prediction of a single asset's price.</p>{{FIGURE:scenarios-1}}</section>"
+    }
+  ]
+}
