@@ -22,3 +22,5 @@ First CMS validation succeeded: regression suite, math rendering, preview build 
 D4 JEE migrated to Markdown and structured figures/references in the preview generator. Full-page comparison is automated; keep original production pages intact until release. D5 and D6 will repeat this process for gold and middle class.
 
 D5/D6: remaining two essays now use Markdown and structured figures/references in the preview. Full-page comparisons for all three articles are included in the existing CI regression suite. D7/D8: final migration review, shared presentation and catalogue checks before release.
+
+D7/D8 final review: shared imported-essay presentation, exact catalogue-to-topic comparison, reference and content integrity tests, six canonical sitemap URLs and article-addition isolation. Stage D implementation is complete; CI confirmation required for the final commit. E: full JSON Schema validation, stronger security and browser checks; F: publishing, RSS and search. Production remains unchanged.

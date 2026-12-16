@@ -15,3 +15,7 @@ See migration/README.md and editorial/scientific-figures.md. Figures are rendere
 ## D3a mathematics and early CI
 
 Static KaTeX MathML is generated at build time. See editorial/mathematics.md. The workflow uses read-only permissions, pinned action commits, installation without lifecycle scripts, regression tests, preview generation and a dependency audit. It does not deploy. The first validation run passed and generated the committed lockfile; subsequent runs use npm ci only. Full schema and browser checks remain later milestones.
+
+## D7/D8 migration completion
+
+The shared presentation renderer now generates all migrated article shells from presentation.json and metadata. Tests check historical source blob hashes, full-page equivalence, exact chapter and topic mapping, references, sitemap and isolation from newly added articles. Current original docs/ files are migration baselines; preserve these fixtures independently before allowing revisions in production. GitHub Actions validates the entire suite; external source availability and browser visual tests are not part of this migration comparison.

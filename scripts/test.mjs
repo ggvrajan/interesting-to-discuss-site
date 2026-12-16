@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {renderMath} from "./math.mjs";
 import {renderFigure} from "./figures.mjs";
 import assert from 'node:assert/strict';
@@ -123,3 +124,48 @@ for(const r of records.filter(r=>r.source.format==="migrated-markdown")){
  assert.equal((a.files[r.slug+".html"].match(/<figure\b/g)||[]).length,r.migration.figure_count);
 }
 console.log("Migrated full-page comparison passed");
+
+const decodeEntities=s=>s.replace(/&(?:amp|lt|gt|quot|#39|#x27|apos);/g,e=>({"&amp;":"&","&lt;":"<","&gt;":">","&quot;":"\"","&#39;":"'","&#x27;":"'","&apos;":"'"}[e]));
+// Normalize only the historical raw ampersands in URL attributes and equivalent apostrophe entities.
+const canonicalPage=s=>s.replace(/&#39;|&#x27;|&apos;/g,"'").replace(/href="([^"]*)"/g,(_,u)=>'href="'+u.replace(/&amp;/g,"&")+'"');
+const imported=records.filter(r=>r.source.format==="migrated-markdown");
+assert.equal(imported.length,3);
+const stats={articles:0,chapters:0,paragraphs:0,figures:0,references:0,linkedReferences:0,referenceSections:0};
+for(const r of imported){
+ const file=r.slug+".html",original=read("docs/"+file),generated=a.files[file];
+ const hash=createHash("sha1").update("blob "+Buffer.byteLength(original)+"\0").update(original).digest("hex");
+ assert.equal(hash,r.migration.source_blob_sha,r.id+" historical baseline blob");
+ assert.equal(canonicalPage(generated),canonicalPage(original),r.id+" full-page equivalence");
+ assert.equal(p.files[file],generated,r.id+" unaffected by adding an article");
+ const sections=[...generated.matchAll(/<section id="([^"]+)" class="essay-section">([\s\S]*?)<\/section>/g)];
+ assert.deepEqual(sections.map(m=>m[1]),r.sections.map(s=>s.id));
+ const refs=json("content/articles/"+r.id+"/references.json");
+ stats.articles++;stats.chapters+=sections.length;
+ for(const m of sections){
+  stats.paragraphs+=(m[2].match(/<p>/g)||[]).length;
+  stats.figures+=(m[2].match(/<figure\b/g)||[]).length;
+  const list=m[2].match(/<aside class="references"><h3>Sources &amp; further reading<\/h3><ul>([\s\S]*?)<\/ul><\/aside>/);
+  const items=list?[...list[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x=>{const a=x[1].match(/^<a href="([^"]+)">([\s\S]*?)<\/a>$/);return {label:decodeEntities(a?a[2]:x[1]),url:a?decodeEntities(a[1]):null}}):[];
+  assert.deepEqual(items,refs[m[1]]||[],r.id+"#"+m[1]+" references");
+  stats.references+=items.length;stats.linkedReferences+=items.filter(x=>x.url).length;stats.referenceSections+=list?1:0;
+ }
+ const info=json("content/articles/"+r.id+"/presentation.json");
+ assert.ok(generated.includes('<link rel="canonical" href="'+site.base_url+file+'">'));
+ assert.ok(generated.includes("script-src 'none'"));
+ assert.ok(!generated.includes("{{MIGRATED_SECTIONS}}"));
+ const altered=q=>generate(site,tax,records,templates,x=>x==="content/articles/"+r.id+"/presentation.json"?JSON.stringify(q):read(x),exists);
+ assert.throws(()=>altered({...info,raw_html:"<script>bad</script>"}));
+ const escaped=altered({...info,display_title:"<script>not executable</script>"}).files[file];
+ assert.ok(escaped.includes("&lt;script&gt;not executable&lt;/script&gt;"));
+ assert.ok(!escaped.includes("<script>not executable"));
+}
+assert.deepEqual(stats,{articles:3,chapters:24,paragraphs:75,figures:26,references:49,linkedReferences:43,referenceSections:19});
+const assoc=html=>[...html.matchAll(/<section id="([^"]+)" class="essay-section topic-collection">([\s\S]*?)<\/section>/g)].flatMap(m=>[...m[2].matchAll(/href="([a-z0-9-]+\.html#[a-z0-9-]+)"/g)].map(n=>m[1]+":"+n[1])).sort();
+const expected=imported.flatMap(r=>r.sections.flatMap(s=>s.topics.map(t=>t+":"+r.slug+".html#"+s.id))).sort();
+assert.equal(expected.length,47);
+assert.deepEqual(assoc(read("docs/topics.html")),expected);
+assert.deepEqual(assoc(a.files["topics.html"]),expected);
+assert.deepEqual(assoc(p.files["topics.html"]),[...expected,"science-mathematics:test-article.html#example"].sort());
+const canonicalUrls=[...a.files["sitemap.xml"].matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort();
+assert.deepEqual(canonicalUrls,["","about.html","topics.html",...imported.map(r=>r.slug+".html")].map(x=>site.base_url+x).sort());
+console.log("D7/D8 migration integrity passed",JSON.stringify({...stats,topicAssociations:expected.length,canonicalUrls:canonicalUrls.length}));

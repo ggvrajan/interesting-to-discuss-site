@@ -1,3 +1,4 @@
+import {legacyPresentation} from "./presentation.mjs";
 import {renderMigrationReferences} from "./migration.mjs";
 import {renderMath} from "./math.mjs";
 import {validateEditorial} from "./editorial.mjs";
@@ -60,9 +61,8 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
   if(r.source.format==="legacy-html"){out[url(r)]=read(r.source.path);continue;}
   const body=markdown(r,read(r.source.path));
   if(r.source.format==="migrated-markdown"){
-   const shell=read("content/articles/"+r.id+"/presentation.html");
-   check(shell.split("{{MIGRATED_SECTIONS}}").length===2,"Invalid legacy presentation shell: "+r.id);
-   out[url(r)]=shell.replace("{{MIGRATED_SECTIONS}}",()=>body);
+   const info=JSON.parse(read("content/articles/"+r.id+"/presentation.json"));
+   out[url(r)]=legacyPresentation(r,site,taxonomy,info,read("templates/imported-essay-body.html"),templates.article,body);
    continue;
   }
   const sourceList=(r.references||[]).length?`<aside class="references"><h3>Sources &amp; further reading</h3><ul>${r.references.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> — ${esc(s.publisher)}${s.published_on?" ("+s.published_on+")":""}; checked ${s.checked_on}</li>`).join("")}</ul></aside>`:"";
@@ -75,7 +75,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
  // Validate internal links in generated HTML, including existing legacy anchors.
- const anchors={};for(const [p,h] of Object.entries(out))if(p.endsWith(".html"))anchors[p]=new Set([...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+ const anchors={};for(const [p,h] of Object.entries(out))if(p.endsWith(".html")){const ids=[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);anchors[p]=new Set(ids);check(anchors[p].size===ids.length,"Duplicate HTML anchor: "+p);}
  let links=0;
  for(const [p,h] of Object.entries(out))if(p.endsWith(".html"))for(const m of h.matchAll(/\b(?:href|src)="([^"]+)"/g)){let l=m[1];if(l.startsWith(site.base_url))l=l.slice(site.base_url.length)||"index.html";else if(/^https?:\/\//.test(l))continue;if(l.startsWith("assets/")){check(safeAsset(l),"Missing asset: "+p+" "+l);continue;}const [target,anchor]=l.split("#");const dest=target||p;check(Object.prototype.hasOwnProperty.call(out,dest),"Broken internal link: "+p+" "+l);if(anchor)check(anchors[dest]?.has(anchor),"Broken anchor: "+p+" "+l);links++;}
  return {files:out,stats:{published:published.length,chapters:published.reduce((n,r)=>n+r.sections.length,0),associations:published.reduce((n,r)=>n+r.sections.reduce((k,s)=>k+s.topics.length,0),0),links,legacyFigures:published.reduce((n,r)=>n+(r.migration?.figure_count||0),0)}};
