@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import {fileURLToPath} from "node:url";
+import {manifest,proposal,verifyProposal} from "./release.mjs";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),"cms-release-test-"));
+try{
+ const before=manifest(path.join(root,"docs"));
+ fs.cpSync(path.join(root,"docs"),temp,{recursive:true});
+ const a=manifest(temp);assert.deepEqual(a,before);
+ fs.writeFileSync(path.join(temp,"test-new.html"),"Synthetic publication fixture");
+ const after=manifest(temp);
+ const sourceCommit="a".repeat(40),baseCommit="b".repeat(40);
+ const p=proposal({sourceCommit,baseCommit,before,after});
+ assert.deepEqual(p.changes,{added:["test-new.html"],changed:[],removed:[]});
+ assert.ok(verifyProposal({reviewedDigest:p.proposalSha256,record:p,current:p}));
+ assert.throws(()=>verifyProposal({reviewedDigest:"0".repeat(64),record:p,current:p}));
+ assert.throws(()=>verifyProposal({reviewedDigest:p.proposalSha256,record:{...p,sourceCommit:"c".repeat(40)},current:p}));
+ assert.throws(()=>verifyProposal({reviewedDigest:p.proposalSha256,record:p,current:{...p,baseCommit:"c".repeat(40)}}));
+ fs.appendFileSync(path.join(temp,"test-new.html")," changed");
+ const changed=manifest(temp);
+ assert.throws(()=>verifyProposal({reviewedDigest:p.proposalSha256,record:p,current:{...p,after:changed}}));
+ fs.unlinkSync(path.join(temp,"jee.html"));
+ assert.throws(()=>proposal({sourceCommit,baseCommit,before,after:manifest(temp)}),/removed/);
+ fs.writeFileSync(path.join(temp,"secret.txt"),"synthetic");
+ assert.throws(()=>manifest(temp),/unexpected file/);
+ fs.unlinkSync(path.join(temp,"secret.txt"));
+ fs.symlinkSync(path.join(root,"docs/jee.html"),path.join(temp,"linked.html"));
+ assert.throws(()=>manifest(temp),/symbolic link/);
+ console.log("E5/E6 release integrity tests passed: deterministic hashes, stale/tampered proposals, deletions and unsafe files rejected");
+}finally{fs.rmSync(temp,{recursive:true,force:true});}

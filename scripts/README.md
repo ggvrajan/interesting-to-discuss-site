@@ -39,3 +39,7 @@ Run #11 eliminated all three previous axe rule categories; all 63 existing-page 
 ## E4 static-site security
 
 Build-time source and asset validation and parsed DOM checks enforce the script-free policy. Allowed assets: WebP, PNG, JPEG, the reviewed favicon and existing site.css (no resource-loading CSS). Dependency audit runs before tests; weekly dependency monitoring and Dependabot are configured for the default branch after merge. No production changes.
+
+## E5/E6 release safeguards
+
+See editorial/PUBLICATION-AND-RECOVERY.md. Run `node scripts/test-release.mjs`. The release-plan commands prepare and verify an exact review proposal against a fixed production commit; they do not grant approval, copy to docs or deploy. rollback-preview reconstructs a known-good production tree into a new ignored directory. CI exercises the integrity tests; a full Git recovery rehearsal is still required.

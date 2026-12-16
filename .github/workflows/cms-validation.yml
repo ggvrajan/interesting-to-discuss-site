@@ -26,6 +26,8 @@ jobs:
         run: npm audit --audit-level=high
       - name: Test CMS
         run: npm test
+      - name: Test release safeguards
+        run: node scripts/test-release.mjs
       - name: Generate static preview
         run: npm run build
       - name: Install test browsers
