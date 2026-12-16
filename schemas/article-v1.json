@@ -356,7 +356,8 @@
           "source": {
             "properties": {
               "path": {
-                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
+                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$",
+                "type": "string"
               }
             },
             "type": "object"
@@ -409,7 +410,8 @@
           "source": {
             "properties": {
               "path": {
-                "pattern": "^docs/[a-z0-9-]+\\.html$"
+                "pattern": "^docs/[a-z0-9-]+\\.html$",
+                "type": "string"
               }
             },
             "type": "object"
@@ -466,7 +468,8 @@
             "type": "object"
           },
           "references": {
-            "minItems": 1
+            "minItems": 1,
+            "type": "array"
           }
         },
         "type": "object"
@@ -555,7 +558,8 @@
             "type": "object"
           },
           "references": {
-            "maxItems": 0
+            "maxItems": 0,
+            "type": "array"
           }
         },
         "type": "object"
@@ -580,7 +584,8 @@
           "source": {
             "properties": {
               "path": {
-                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
+                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$",
+                "type": "string"
               }
             },
             "type": "object"
