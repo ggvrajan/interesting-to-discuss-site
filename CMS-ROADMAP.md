@@ -10,3 +10,7 @@ Production remains `main` → GitHub Pages `/docs`. Development is on `developme
 - I: pilot new publication, review, then merge via a pull request.
 
 No change to production is made by this initial catalogue. New source files outside docs are public because the repository is public. Keep private drafts out of GitHub, even on development branches.
+
+## Clarified scope
+
+Knowledge, education and scientific communication; not R&D or an academic journal. D3b/D3c: lightweight source and correction metadata, expanded content formats and editorial principles. D3a: build-time mathematics, still pending. G: practical editorial/source checks, not mandatory independent peer review. H: supervised research and news agent. Read editorial/policy.md.

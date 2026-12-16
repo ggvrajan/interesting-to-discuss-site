@@ -35,8 +35,11 @@
   "editorial": {
     "review_status": "approved",
     "source_note": "Example only; replace with actual provenance.",
-    "source_review": "verified",
-    "approval_date": "2000-01-01"
+    "source_review": "not-required",
+    "approval_date": "2000-01-01",
+    "verification_method": "established-knowledge"
   },
-  "migration": null
+  "migration": null,
+  "references": [],
+  "corrections": []
 }

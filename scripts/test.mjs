@@ -89,3 +89,18 @@ for(const id of ["jee","gold","middle-class"]){
  assert.equal(canon(restored),canon(original),id+" main content roundtrip");
 }
 console.log("D1/D2 scientific figure and extraction tests passed");
+
+const newsRef={title:"Synthetic notice",publisher:"Example institution",url:"https://example.com/notice",published_on:"2026-12-15",checked_on:"2026-12-16"};
+const news={...sample,format:"news",references:[newsRef],editorial:{...sample.editorial,verification_method:"sources"}};
+assert.ok(add(news).files['test-article.html'].includes('Synthetic notice'));
+assert.throws(()=>add({...news,references:[]}));
+assert.throws(()=>add({...news,references:[{...newsRef,url:"javascript:bad"}]}));
+assert.throws(()=>add({...news,format:"examination-update",references:[]}));
+const solved={...sample,format:"solved-problem",references:[],editorial:{...sample.editorial,verification_method:"calculation",source_review:"not-required",calculation_checked:true}};
+assert.ok(add(solved).files['test-article.html']);
+assert.throws(()=>add({...solved,editorial:{...solved.editorial,calculation_checked:false}}));
+assert.throws(()=>add({...news,editorial:{...news.editorial,source_review:"not-required"}}));
+const corrected={...news,updated_on:"2026-12-17",corrections:[{date:"2026-12-17",note:"Synthetic correction"}]};
+assert.ok(add(corrected).files['test-article.html'].includes('Synthetic correction'));
+assert.throws(()=>add({...corrected,corrections:[{date:"2026-12-18",note:"Future correction"}]}));
+console.log("Content format, source and correction tests passed");

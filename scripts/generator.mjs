@@ -1,3 +1,4 @@
+import {validateEditorial} from "./editorial.mjs";
 import {renderFigure} from "./figures.mjs";
 /* Pure deterministic CMS renderer. No dependencies. */
 export function generate(site,taxonomy,records,templates,read,assetExists) {
@@ -7,7 +8,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  const unique=x=>Array.isArray(x)&&new Set(x).size===x.length;
  const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
  const names=new Map(taxonomy.map(t=>[t.id,t.label]));
- const knownFormats=["research-essay","analytical-article","interesting-question","research-update","video-companion"];
+ const knownFormats=["research-essay","analytical-article","interesting-question","research-update","video-companion","news","explainer","examination-update","examination-analysis","solved-problem","data-analysis","historical-discussion"];
  const reserved=new Set(["index","topics","about","404"]);
  check(site.base_url==="https://interestingtodiscuss.com/"&&site.output_directory==="docs","Unexpected site configuration");
  check(unique(taxonomy.map(t=>t.id))&&taxonomy.every(t=>slug.test(t.id)&&typeof t.label==="string"&&typeof t.description==="string"),"Invalid taxonomy");
@@ -32,9 +33,10 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
    check((html.match(/<figure\b/g)||[]).length===r.migration.figure_count,"Legacy figures changed: "+r.id);
   }else{
    check(r.source.format==="markdown"&&r.source.path===`content/articles/${r.id}/article.md`&&r.migration===null,"Invalid source: "+r.id);
-   check(r.editorial.review_status==="approved"&&r.editorial.source_review==="verified"&&date(r.editorial.approval_date)&&date(r.published_on)&&r.editorial.approval_date<=r.published_on,"Editorial approval/date missing: "+r.id);
+   check(r.editorial.review_status==="approved"&&["verified","not-required"].includes(r.editorial.source_review)&&date(r.editorial.approval_date)&&date(r.published_on)&&r.editorial.approval_date<=r.published_on,"Editorial approval/date missing: "+r.id);
   }
  }
+ for(const r of records)validateEditorial(r);
  const url=r=>r.slug+".html";
  const formatName=r=>r.format.split("-").map((w,i)=>i===0?w[0].toUpperCase()+w.slice(1):w).join(" ");
  const published=records.filter(r=>r.status==="published").sort((a,b)=>(b.published_on||"").localeCompare(a.published_on||"")||(["jee","gold","middle-class"].indexOf(a.id)<0?99:["jee","gold","middle-class"].indexOf(a.id))-(["jee","gold","middle-class"].indexOf(b.id)<0?99:["jee","gold","middle-class"].indexOf(b.id))||a.id.localeCompare(b.id));
@@ -53,8 +55,10 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  for(const r of published){
   if(r.source.format==="legacy-html"){out[url(r)]=read(r.source.path);continue;}
   const body=markdown(r,read(r.source.path));
+  const sourceList=(r.references||[]).length?`<aside class="references"><h3>Sources &amp; further reading</h3><ul>${r.references.map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a> — ${esc(s.publisher)}${s.published_on?" ("+s.published_on+")":""}; checked ${s.checked_on}</li>`).join("")}</ul></aside>`:"";
+  const correctionList=(r.corrections||[]).length?`<aside class="references"><h3>Corrections &amp; updates</h3><ul>${r.corrections.map(c=>`<li><time datetime="${c.date}">${c.date}</time> — ${esc(c.note)}</li>`).join("")}</ul></aside>`:"";
   const related=published.filter(a=>a.id!==r.id&&a.topics.some(t=>r.topics.includes(t))).slice(0,3);
-  const content=`<section class="article-intro editorial-intro"><a class="more" href="index.html#series">← All articles</a><p class="eyebrow">${esc(formatName(r))} · <time datetime="${r.published_on}">${r.published_on}</time></p><h1>${esc(r.title)}</h1><p class="lead">${esc(r.summary)}</p><a class="primary watch-link" href="${esc(r.media.video_url||r.media.channel_url)}">▶ ${r.media.video_url?"Watch the video":"Watch the channel on YouTube"} ↗</a><div class="related-topics"><span>Filed under</span>${r.topics.map(t=>`<a href="topics.html#${t}">${esc(names.get(t))}</a>`).join("")}</div></section><div class="reading-layout"><nav class="contents" aria-label="Article contents"><h2>In this article</h2>${toc(r.sections)}</nav><article class="essay">${body}${related.length?`<aside class="references"><h3>Related articles</h3><ul>${related.map(a=>`<li><a href="${url(a)}">${esc(a.title)}</a></li>`).join("")}</ul></aside>`:""}</article></div>`;
+  const content=`<section class="article-intro editorial-intro"><a class="more" href="index.html#series">← All articles</a><p class="eyebrow">${esc(formatName(r))} · <time datetime="${r.published_on}">${r.published_on}</time></p><h1>${esc(r.title)}</h1><p class="lead">${esc(r.summary)}</p><a class="primary watch-link" href="${esc(r.media.video_url||r.media.channel_url)}">▶ ${r.media.video_url?"Watch the video":"Watch the channel on YouTube"} ↗</a><div class="related-topics"><span>Filed under</span>${r.topics.map(t=>`<a href="topics.html#${t}">${esc(names.get(t))}</a>`).join("")}</div></section><div class="reading-layout"><nav class="contents" aria-label="Article contents"><h2>In this article</h2>${toc(r.sections)}</nav><article class="essay">${body}${sourceList}${correctionList}${related.length?`<aside class="references"><h3>Related articles</h3><ul>${related.map(a=>`<li><a href="${url(a)}">${esc(a.title)}</a></li>`).join("")}</ul></aside>`:""}</article></div>`;
   out[url(r)]=fill(templates.article,{PAGE_TITLE:esc(r.title+" | "+site.name),SUMMARY:esc(r.summary),CANONICAL:esc(site.base_url+url(r)),ARTICLE_BODY:content});
  }
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");

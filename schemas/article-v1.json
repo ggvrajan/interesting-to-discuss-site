@@ -51,7 +51,14 @@
         "analytical-article",
         "interesting-question",
         "research-update",
-        "video-companion"
+        "video-companion",
+        "news",
+        "explainer",
+        "examination-update",
+        "examination-analysis",
+        "solved-problem",
+        "data-analysis",
+        "historical-discussion"
       ]
     },
     "language": {
@@ -215,7 +222,8 @@
         "source_review": {
           "enum": [
             "pending",
-            "verified"
+            "verified",
+            "not-required"
           ]
         },
         "approval_date": {
@@ -224,6 +232,17 @@
             "null"
           ],
           "format": "date"
+        },
+        "verification_method": {
+          "enum": [
+            "sources",
+            "calculation",
+            "both",
+            "established-knowledge"
+          ]
+        },
+        "calculation_checked": {
+          "type": "boolean"
         }
       }
     },
@@ -251,6 +270,69 @@
           }
         }
       ]
+    },
+    "references": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "published_on",
+          "checked_on"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "published_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "note"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -285,7 +367,10 @@
                 "const": "approved"
               },
               "source_review": {
-                "const": "verified"
+                "enum": [
+                  "verified",
+                  "not-required"
+                ]
               },
               "approval_date": {
                 "type": "string",
@@ -322,6 +407,134 @@
           },
           "migration": {
             "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "enum": [
+              "news",
+              "examination-update",
+              "research-update",
+              "historical-discussion"
+            ]
+          },
+          "source": {
+            "properties": {
+              "format": {
+                "const": "markdown"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "references"
+        ],
+        "properties": {
+          "editorial": {
+            "required": [
+              "verification_method"
+            ],
+            "properties": {
+              "verification_method": {
+                "enum": [
+                  "sources",
+                  "both"
+                ]
+              },
+              "source_review": {
+                "const": "verified"
+              }
+            }
+          },
+          "references": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "enum": [
+              "solved-problem",
+              "data-analysis"
+            ]
+          },
+          "source": {
+            "properties": {
+              "format": {
+                "const": "markdown"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [],
+        "properties": {
+          "editorial": {
+            "required": [
+              "verification_method",
+              "calculation_checked"
+            ],
+            "properties": {
+              "verification_method": {
+                "enum": [
+                  "calculation",
+                  "both"
+                ]
+              },
+              "calculation_checked": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "format": {
+                "const": "markdown"
+              }
+            }
+          },
+          "editorial": {
+            "properties": {
+              "source_review": {
+                "const": "not-required"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "editorial": {
+            "required": [
+              "verification_method"
+            ],
+            "properties": {
+              "verification_method": {
+                "enum": [
+                  "calculation",
+                  "established-knowledge"
+                ]
+              }
+            }
+          },
+          "references": {
+            "maxItems": 0
           }
         }
       }
