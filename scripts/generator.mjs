@@ -1,3 +1,4 @@
+import {renderLibrary} from "./library.mjs";
 import {accessiblePage} from "./accessibility.mjs";
 import {legacyPresentation} from "./presentation.mjs";
 import {renderMigrationReferences} from "./migration.mjs";
@@ -13,7 +14,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
  const names=new Map(taxonomy.map(t=>[t.id,t.label]));
  const knownFormats=["research-essay","analytical-article","interesting-question","research-update","video-companion","news","explainer","examination-update","examination-analysis","solved-problem","data-analysis","historical-discussion"];
- const reserved=new Set(["index","topics","about","404"]);
+ const reserved=new Set(["index","topics","about","404","articles","news","search"]);
  check(site.base_url==="https://interestingtodiscuss.com/"&&site.output_directory==="docs","Unexpected site configuration");
  check(unique(taxonomy.map(t=>t.id))&&taxonomy.every(t=>slug.test(t.id)&&typeof t.label==="string"&&typeof t.description==="string"),"Invalid taxonomy");
  const seen=new Set();
@@ -53,7 +54,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  const topicCards=taxonomy.map((t,i)=>{const g=groups(t),count=g.reduce((n,x)=>n+x.sections.length,0);return `<article class="topic-card"><span class="topic-index">${num(i)}</span><h3><a href="topics.html#${t.id}">${esc(t.label)} <span aria-hidden="true">↗</span></a></h3><p>${esc(t.description)}</p><div class="topic-count">${g.length} related article${g.length===1?"":"s"} · ${count} linked chapter${count===1?"":"s"}</div><ul class="topic-preview">${g.slice(0,3).map(({r})=>`<li><a href="${url(r)}">${esc(r.title)}</a></li>`).join("")}</ul><a class="more topic-open" href="topics.html#${t.id}">Explore topic →</a></article>`;}).join("");
  const toc=(ss,prefix="")=>ss.map((s,i)=>`<a href="#${s.id}"><span>${num(i)}</span>${esc(s.title||s.label)}</a>`).join("");
  const collections=taxonomy.map((t,i)=>`<section id="${t.id}" class="essay-section topic-collection"><p class="eyebrow">Collection ${num(i)}</p><h2>${esc(t.label)}</h2><p>${esc(t.description)}</p>${groups(t).map(({r,sections})=>`<article class="topic-reading"><h3><a href="${url(r)}">${esc(r.title)} →</a></h3><p class="figure-unit">${sections.length} related chapter${sections.length===1?"":"s"}</p><ul>${sections.map(s=>`<li><a href="${url(r)}#${s.id}">${esc(s.title)}</a></li>`).join("")}</ul></article>`).join("")||'<p>No published articles yet.</p>'}</section>`).join("");
- const out={"index.html":fill(templates.home,{ARTICLE_CARDS:published.map(card).join(""),TOPIC_CARDS:topicCards}),"topics.html":fill(templates.topics,{TOPIC_NAV:toc(taxonomy),TOPIC_COLLECTIONS:collections})};
+ const out={"index.html":fill(templates.home,{ARTICLE_CARDS:published.slice(0,6).map(card).join(""),TOPIC_CARDS:topicCards}),"topics.html":fill(templates.topics,{TOPIC_NAV:toc(taxonomy),TOPIC_COLLECTIONS:collections})};
  // Deliberately limited, escaped Markdown dialect; no raw HTML or arbitrary URL schemes.
  const safeAsset=p=>/^assets\/[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(p)&&!p.split("/").includes("..")&&!p.split("/").includes(".")&&assetExists(p);
  const inline=(text)=>{let result="",last=0;const re=/\\\((.+?)\\\)|(!?)\[([^\]\n]+)\]\(([^)\s]+)\)|`([^`\n]+)`|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;for(const m of text.matchAll(re)){const plain=text.slice(last,m.index);check(!/\\[()[\]]/.test(plain),"Unmatched math delimiter");result+=esc(plain);if(m[1]!==undefined)result+=renderMath(m[1],false);else if(m[5]!==undefined)result+=`<code>${esc(m[5])}</code>`;else if(m[6]!==undefined)result+=`<strong>${esc(m[6])}</strong>`;else if(m[7]!==undefined)result+=`<em>${esc(m[7])}</em>`;else if(m[2]){check(safeAsset(m[4]),"Missing or unsafe image: "+m[4]);result+=`<img src="${esc(m[4])}" alt="${esc(m[3])}" loading="lazy" style="max-width:100%;height:auto">`;}else{check(/^https:\/\/[^\s]+$/.test(m[4])||/^(?:[a-z0-9-]+\.html)?#[a-z0-9-]+$/.test(m[4])||/^[a-z0-9-]+\.html$/.test(m[4]),"Unsafe link: "+m[4]);result+=`<a href="${esc(m[4])}">${esc(m[3])}</a>`;}last=m.index+m[0].length;}const tail=text.slice(last);check(!/\\[()[\]]/.test(tail),"Unmatched math delimiter");return result+esc(tail);};
@@ -72,10 +73,14 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
   const content=`<section class="article-intro editorial-intro"><a class="more" href="index.html#series">← All articles</a><p class="eyebrow">${esc(formatName(r))} · <time datetime="${r.published_on}">${r.published_on}</time></p><h1>${esc(r.title)}</h1><p class="lead">${esc(r.summary)}</p><a class="primary watch-link" href="${esc(r.media.video_url||r.media.channel_url)}">▶ ${r.media.video_url?"Watch the video":"Watch the channel on YouTube"} ↗</a><div class="related-topics"><span>Filed under</span>${r.topics.map(t=>`<a href="topics.html#${t}">${esc(names.get(t))}</a>`).join("")}</div></section><div class="reading-layout"><nav class="contents" aria-label="Article contents"><h2>In this article</h2>${toc(r.sections)}</nav><article class="essay">${body}${sourceList}${correctionList}${related.length?`<aside class="references"><h3>Related articles</h3><ul>${related.map(a=>`<li><a href="${url(a)}">${esc(a.title)}</a></li>`).join("")}</ul></aside>`:""}</article></div>`;
   out[url(r)]=fill(templates.article,{PAGE_TITLE:esc(r.title+" | "+site.name),SUMMARY:esc(r.summary),CANONICAL:esc(site.base_url+url(r)),ARTICLE_BODY:content});
  }
+ out["articles.html"]=fill(read("templates/library.html"),{LIBRARY_BODY:renderLibrary(published,taxonomy,esc)});
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");
- out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
+ out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
- for(const p of Object.keys(out))if(p.endsWith(".html"))out[p]=accessiblePage(out[p]);
+ for(const p of Object.keys(out))if(p.endsWith(".html")){
+  if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a>');
+  out[p]=accessiblePage(out[p]);
+ }
  // Validate internal links in generated HTML, including existing legacy anchors.
  const anchors={};for(const [p,h] of Object.entries(out))if(p.endsWith(".html")){const ids=[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);anchors[p]=new Set(ids);check(anchors[p].size===ids.length,"Duplicate HTML anchor: "+p);}
  let links=0;

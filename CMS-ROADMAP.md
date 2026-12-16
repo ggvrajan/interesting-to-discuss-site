@@ -34,3 +34,5 @@ E2/E3 confirmed in run #12: 72/72 browser cases, zero axe findings, zero reporte
 E5/E6: review-only SHA-256 release proposals, explicit reviewed-digest verification, tests for stale and modified proposals and deletions, and non-deploying rollback preview. Repository-level enforcement and actual publication remain disabled pending owner review and Stage F/J. See editorial/PUBLICATION-AND-RECOVERY.md.
 
 E4 and E5/E6 unit checks confirmed in run #15, including 72 browser cases and zero axe findings. Full Git-history recovery and release rehearsal added; confirm its CI result. Main still unprotected, no rulesets configured. Owner repository controls and actual release remain pending.
+
+Stage E technical validation confirmed in run #16: real-history recovery 15/15 exact blobs, 72/72 browser tests, zero axe findings and zero reported dependency vulnerabilities. F1: generated article library, homepage listing limit, navigation and sitemap inclusion. Repository protections remain pending before release.

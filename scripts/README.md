@@ -45,3 +45,7 @@ Build-time source and asset validation and parsed DOM checks enforce the script-
 See editorial/PUBLICATION-AND-RECOVERY.md. Run `node scripts/test-release.mjs`. The release-plan commands prepare and verify an exact review proposal against a fixed production commit; they do not grant approval, copy to docs or deploy. rollback-preview reconstructs a known-good production tree into a new ignored directory. CI exercises the integrity tests; a full Git recovery rehearsal is still required.
 
 Real-history rehearsal: after a clean build, run `node scripts/test-release-rehearsal.mjs` with full Git history. This compares the fixed original production commit, tests stale preview bytes and a wrong digest, checks every recovered blob and removes only its own ignored rehearsal directories. The test digest is not publication approval.
+
+## F1 article library
+
+The generator emits articles.html, a chronological library of published records only, with earlier undated imports separately listed, format, summary, chapter count and topic links. The homepage shows up to six recent/earlier records and links to the full library. Existing Series anchors and article URLs remain. The new page is included in sitemap, browser and release checks. Reserved slugs prevent collisions with library, future news and search pages. No client-side script, new dependency or production change.

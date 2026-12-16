@@ -19,7 +19,7 @@ for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const exists=p=>fs.existsSync(path.join(root,'docs',p));
 const run=()=>generate(site,tax,records,templates,read,exists);const a=run();assert.deepEqual(a,run());
-for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path)));
+for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a>')));
 const sample={
   "schema_version": 1,
   "id": "test-article",
@@ -163,3 +163,19 @@ try{
  assert.throws(()=>validateAssets(temp),/Asset security policy/);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
 console.log("E4 static security and unsafe asset regression tests passed");
+
+const libraryPage=a.files["articles.html"],newLibrary=p.files["articles.html"];
+assert.ok(libraryPage.includes("<h1>All articles</h1>"));
+assert.ok(libraryPage.includes('rel="canonical" href="'+site.base_url+'articles.html"'));
+assert.ok(libraryPage.includes("Publication date not recorded"));
+assert.ok(newLibrary.includes("Test &lt;article&gt;"));
+assert.ok(newLibrary.includes('<time datetime="2026-12-16">2026-12-16</time>'));
+assert.ok(newLibrary.indexOf("test-article.html")<newLibrary.indexOf("jee.html"));
+assert.ok(!approved.files["articles.html"].includes("test-article.html"));
+for(const r of records.filter(r=>r.status==="published"))assert.equal([...libraryPage.matchAll(new RegExp('<h3><a href="'+r.slug+'\\.html"','g'))].length,1);
+for(const id of ["articles","news","search"])assert.throws(()=>add({...sample,id,slug:id,url_path:"/"+id+".html",source:{format:"markdown",path:"content/articles/"+id+"/article.md"}}),/Invalid or duplicate article ID/);
+assert.ok(a.files["sitemap.xml"].includes(site.base_url+"articles.html"));
+assert.ok(a.files["index.html"].includes('href="articles.html"'));
+assert.ok(a.files["about.html"].includes('href="articles.html"'));
+validatePageSource(newLibrary,"synthetic library");
+console.log("F1 article catalogue tests passed: published-only, deterministic ordering, date integrity, escaping and navigation");

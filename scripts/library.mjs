@@ -1,0 +1,10 @@
+/* Public article catalogue, generated from already validated published metadata. */
+export function renderLibrary(records,taxonomy,esc){
+ const names=new Map(taxonomy.map(t=>[t.id,t.label]));
+ const format=r=>r.format.split("-").map((w,i)=>i===0?w[0].toUpperCase()+w.slice(1):w).join(" ");
+ const dates=r=>r.published_on?'<time datetime="'+r.published_on+'">'+r.published_on+'</time>':"Publication date not recorded";
+ const entry=r=>'<article class="topic-reading"><p class="figure-unit">'+esc(format(r))+' · '+dates(r)+(r.updated_on?' · Updated <time datetime="'+r.updated_on+'">'+r.updated_on+'</time>':'')+'</p><h3><a href="'+r.slug+'.html">'+esc(r.title)+' →</a></h3><p>'+esc(r.summary)+'</p><p class="figure-unit">'+r.sections.length+' chapter'+(r.sections.length===1?'':'s')+'</p><div class="related-topics"><span>Topics</span>'+r.topics.map(t=>'<a href="topics.html#'+t+'">'+esc(names.get(t))+'</a>').join("")+'</div></article>';
+ const dated=records.filter(r=>r.published_on),undated=records.filter(r=>!r.published_on);
+ const section=(id,title,list,description)=>'<section id="'+id+'" class="essay-section"><h2>'+title+'</h2><p>'+description+'</p>'+(list.length?list.map(entry).join(""):'<p>No publications in this section yet.</p>')+'</section>';
+ return '<section class="article-intro"><p class="eyebrow">Knowledge library</p><h1>All articles</h1><p class="lead">Explore research-based explanations, scientific discussions, examination analysis and video companions.</p><p class="figure-unit">'+records.length+' published article'+(records.length===1?'':'s')+' · '+records.reduce((n,r)=>n+r.sections.length,0)+' chapters</p><div class="actions"><a class="primary" href="topics.html">Browse by topic →</a></div></section><div class="reading-layout"><nav class="contents" aria-label="Article library sections"><h2>Browse the library</h2><a href="#recent">Dated publications</a><a href="#archive">Earlier collection</a></nav><div class="essay">'+section("recent","Dated publications",dated,"Newest publication dates first.")+section("archive","Earlier collection",undated,"Imported articles whose original publication dates are not recorded.")+'</div></div>';
+}

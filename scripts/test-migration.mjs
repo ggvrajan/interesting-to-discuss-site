@@ -65,6 +65,7 @@ const sample={
 };
 const p=generate(site,tax,[...records,sample],templates,x=>x===sample.source.path?"## Example\n\nHistorical regression test.":rd(x),exists);
 const undoAccessibility=s=>s
+ .replace('<nav aria-label="Main navigation"><a href="articles.html">Articles</a>','<nav aria-label="Main navigation">')
  .replace(/(<header\b[^>]*>)(\s*)(<a class="skip" href="#main">Skip to content<\/a>)/g,(_,header,space,skip)=>skip+space+header)
  .replace(/<div class="references">([\s\S]*?)<\/div>/g,'<aside class="references">$1</aside>')
  .replace(/<div class="table-wrap" role="region" tabindex="0" aria-label="[^"]*">/g,'<div class="table-wrap">');
@@ -126,7 +127,7 @@ assert.deepEqual(assoc(read("docs/topics.html")),expected);
 assert.deepEqual(assoc(a.files["topics.html"]),expected);
 assert.deepEqual(assoc(p.files["topics.html"]),[...expected,"science-mathematics:test-article.html#example"].sort());
 const canonicalUrls=[...a.files["sitemap.xml"].matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort();
-assert.deepEqual(canonicalUrls,["","about.html","topics.html",...imported.map(r=>r.slug+".html")].map(x=>site.base_url+x).sort());
+assert.deepEqual(canonicalUrls,["","about.html","topics.html","articles.html",...imported.map(r=>r.slug+".html")].map(x=>site.base_url+x).sort());
 console.log("D7/D8 migration integrity passed",JSON.stringify({...stats,topicAssociations:expected.length,canonicalUrls:canonicalUrls.length}));
 
 
