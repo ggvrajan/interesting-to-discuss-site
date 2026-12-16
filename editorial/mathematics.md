@@ -15,4 +15,4 @@ dH &= T\,dS+V\,dP
 
 Matrices, fractions, integrals, Greek letters, superscripts and subscripts are supported within KaTeX's syntax subset. Dollar signs remain ordinary prose. Keep math outside Markdown emphasis and links. Unsupported or unclosed equations fail the build. URL commands, HTML extensions and macro definitions are rejected. Rendering validates notation, not correctness: check calculations according to editorial/policy.md.
 
-KaTeX is a build dependency pinned to an exact version. MathML uses native browser rendering; visual and compatibility checks remain necessary before production. Automatic equation cross-references are not implemented. The initial CI run bootstraps the npm lockfile if missing; commit that lock before considering dependency locking complete.
+KaTeX is a build dependency pinned to an exact version. MathML uses native browser rendering; visual and compatibility checks remain necessary before production. Automatic equation cross-references are not implemented. The npm lockfile records exact dependency versions and package integrity hashes; CI uses npm ci.
