@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ggvrajan.github.io/interesting-to-discuss-site/sitemap.xml
+Sitemap: https://interestingtodiscuss.com/sitemap.xml
