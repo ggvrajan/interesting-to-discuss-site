@@ -23,3 +23,7 @@ The shared presentation renderer now generates all migrated article shells from 
 ## Stage E1 / historical baselines
 
 Ajv 2020-12 and format validation run for every current article record before generation. Existing cross-record and editorial checks remain active. Historical migration regression inputs are frozen under migration/baseline/ so normal content edits no longer require modifying historical fixtures. Intentional design changes may require reviewed adjustments to the comparison policy. All normal catalogue records remain subject to schema and link checks. No publication is triggered by tests.
+
+## Stage E2/E3 browser validation
+
+After npm ci, run `npx --no-install playwright install chromium firefox webkit`, `npm run build`, and `npm run test:browser`. Linux runners may need `--with-deps`. The suite serves the preview locally and tests Chromium, Firefox and WebKit at 1440x900, 768x1024 and 390x844. It checks real DOM, images, layout overflow, keyboard skip navigation, browser errors and selected axe accessibility rules. Other axe findings are recorded for review, not treated as a WCAG certification. A synthetic math/figure page is served only from memory and never appears in build output. Chromium viewport screenshots and JSON results are archived for 14 days. External sites are blocked; historical external link availability is not tested. No deployment. Lockfile bootstrapping is temporary until the resulting lockfile is committed.

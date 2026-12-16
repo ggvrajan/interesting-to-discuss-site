@@ -24,3 +24,5 @@ D4 JEE migrated to Markdown and structured figures/references in the preview gen
 D5/D6: remaining two essays now use Markdown and structured figures/references in the preview. Full-page comparisons for all three articles are included in the existing CI regression suite. D7/D8: final migration review, shared presentation and catalogue checks before release.
 
 D7/D8 final review: shared imported-essay presentation, exact catalogue-to-topic comparison, reference and content integrity tests, six canonical sitemap URLs and article-addition isolation. Stage D implementation is complete; CI confirmation required for the final commit. E: full JSON Schema validation, stronger security and browser checks; F: publishing, RSS and search. Production remains unchanged.
+
+E1 schema validation passed. E2/E3: add Playwright three-engine responsive checks, selected axe gates, diagnostic reports and screenshots. Actual CI results and visual review must be confirmed before closing these milestones. E4-E6 security, publication controls and rollback remain.

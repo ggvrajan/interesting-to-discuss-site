@@ -5,3 +5,5 @@
 *.key
 node_modules/
 /build-preview/
+
+/browser-report/

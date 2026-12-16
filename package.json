@@ -8,11 +8,16 @@
   },
   "scripts": {
     "test": "node scripts/test.mjs && node scripts/test-migration.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test:browser": "node scripts/test-browser.mjs"
   },
   "dependencies": {
     "katex": "0.19.1",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "axe-core": "4.10.3"
   }
 }
