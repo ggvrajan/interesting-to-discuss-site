@@ -19,3 +19,5 @@ Each ID and slug must be unique; ID is stable, and slug/URL must not change afte
 The existing three records reproduce the current topic assignments, chapter anchors and figure counts. Legacy-import is a migration marker, not a claim of independent editorial or source verification. A null video URL means the exact episode link has not been verified. The channel URL remains available.
 
 Future stages: implement deterministic rendering and validation, migrate the legacy bodies while preserving all URLs and figures, generate listings, sitemap and RSS, then introduce supervised publishing. No workflow or agent is active yet.
+
+D1/D2: migration/ holds extracted intermediate content and separately structured figures. Legacy metadata remains unchanged until individual activation. New Markdown articles can use the structured scientific figure blocks documented in editorial/scientific-figures.md.

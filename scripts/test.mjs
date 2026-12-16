@@ -1,3 +1,4 @@
+import {renderFigure} from "./figures.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,3 +65,27 @@ assert.throws(()=>add({...sample,id:'jee',slug:'jee',url_path:'/jee.html'}));
 assert.throws(()=>add(sample,'## Example\n\n![x](assets/missing.png)'));
 assert.throws(()=>add(sample,'## Example\n\n[bad](jee.html#not-real)'));
 console.log('Stage C tests passed',a.stats);
+
+const figureTests = [
+ {type:"bar",title:"Example",unit:"Units",caption:"Illustrative",rows:[{label:"A",value:"2",width_percent:50},{label:"B",value:"4",width_percent:100}]},
+ {type:"flow",title:"Example",caption:"Illustrative",steps:[{label:"Input",detail:"Data"},{label:"Output",detail:"Result"}]},
+ {type:"table",caption:"Illustrative",columns:["Item","Value"],rows:[["A","2"],["B","4"]]}
+];
+const scientificBody="## Example\n\nIllustrative scientific data.\n\n"+figureTests.map(f=>":::figure\n"+JSON.stringify(f)+"\n:::").join("\n\n");
+const sci=add(sample,scientificBody).files['test-article.html'];
+assert.equal((sci.match(/<figure class="data-figure">/g)||[]).length,3);
+assert.ok(sci.includes('<th scope="col">Value</th>'));
+assert.ok(sci.includes('style="width:50%"'));
+assert.ok(sci.includes('class="flow-arrow"'));
+assert.throws(()=>add(sample,"## Example\n\n:::figure\n{}"));
+assert.throws(()=>add(sample,"## Example\n\n:::figure\n"+JSON.stringify({...figureTests[0],rows:[{label:"A",value:"2",width_percent:101}]})+"\n:::"));
+assert.throws(()=>add(sample,"## Example\n\n:::figure\n"+JSON.stringify({...figureTests[2],rows:[["A"]]})+"\n:::"));
+assert.throws(()=>add(sample,"## Example\n\n:::figure\n"+JSON.stringify({...figureTests[1],html:"<script>bad</script>"})+"\n:::"));
+const canon=s=>s.replace(/&#39;|&#x27;|&apos;/g,"'");
+for(const id of ["jee","gold","middle-class"]){
+ const pack=json("migration/"+id+"/content.json"),figs=json("migration/"+id+"/figures.json");
+ const restored=pack.main_layout.replace(/\{\{SECTION:([a-z0-9-]+)\}\}/g,(_,s)=>pack.sections.find(x=>x.id===s).fragment.replace(/\{\{FIGURE:([a-z0-9-]+)\}\}/g,(_,f)=>renderFigure(figs[f])));
+ const original=read("docs/"+id+".html").match(/<main id="main" class="shell">([\s\S]*?)<\/main>/)[1];
+ assert.equal(canon(restored),canon(original),id+" main content roundtrip");
+}
+console.log("D1/D2 scientific figure and extraction tests passed");

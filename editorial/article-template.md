@@ -17,3 +17,5 @@ Use meaningful local image paths, alt text, captions, source attribution and uni
 ### References
 
 Give the source title, author or institution, date and stable URL or DOI. Never fabricate references. Check rights before publishing assets.
+
+For structured scientific tables, bar charts and flow diagrams use the JSON figure blocks documented in scientific-figures.md. Do not use raw HTML for new articles.
