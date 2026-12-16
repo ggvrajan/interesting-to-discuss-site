@@ -49,3 +49,7 @@ Real-history rehearsal: after a clean build, run `node scripts/test-release-rehe
 ## F1 article library
 
 The generator emits articles.html, a chronological library of published records only, with earlier undated imports separately listed, format, summary, chapter count and topic links. The homepage shows up to six recent/earlier records and links to the full library. Existing Series anchors and article URLs remain. The new page is included in sitemap, browser and release checks. Reserved slugs prevent collisions with library, future news and search pages. No client-side script, new dependency or production change.
+
+## F2 static discovery
+
+search.html is a public metadata/chapter index with five subject groups, twelve format groups and an alphabetical directory. Native browser Find searches the visible titles, summaries, tags, subject names and chapter headings, not all article bodies. Navigation links act as pre-generated browse filters, not interactive multi-filter controls. All output is derived from published records only, with no script, form, external search or tracking. Full-text interactive search would require a separately reviewed change to the runtime policy. Historical content comparisons allow only the additional navigation link. New canonical page and links are validated by existing tests.

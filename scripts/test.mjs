@@ -19,7 +19,7 @@ for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const exists=p=>fs.existsSync(path.join(root,'docs',p));
 const run=()=>generate(site,tax,records,templates,read,exists);const a=run();assert.deepEqual(a,run());
-for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a>')));
+for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a><a href="search.html">Find</a>')));
 const sample={
   "schema_version": 1,
   "id": "test-article",
@@ -179,3 +179,24 @@ assert.ok(a.files["index.html"].includes('href="articles.html"'));
 assert.ok(a.files["about.html"].includes('href="articles.html"'));
 validatePageSource(newLibrary,"synthetic library");
 console.log("F1 article catalogue tests passed: published-only, deterministic ordering, date integrity, escaping and navigation");
+
+const discovery=a.files["search.html"],newDiscovery=p.files["search.html"];
+assert.ok(discovery.includes("<h1>Find articles</h1>"));
+assert.ok(discovery.includes("not the full text"));
+assert.ok(discovery.includes('href="#subject-science-mathematics"'));
+assert.equal((discovery.match(/id="subject-[a-z-]+"/g)||[]).length,tax.length);
+assert.equal((discovery.match(/id="format-[a-z-]+"/g)||[]).length,12);
+for(const r of records.filter(r=>r.status==="published")){
+ assert.ok(discovery.includes('id="entry-'+r.id+'"'));
+ for(const s of r.sections)assert.ok(discovery.includes('href="'+r.slug+'.html#'+s.id+'"'));
+}
+assert.ok(newDiscovery.includes('id="entry-test-article"'));
+assert.ok(newDiscovery.includes("Test &lt;article&gt;"));
+assert.ok(newDiscovery.includes('href="test-article.html#example"'));
+assert.ok(!approved.files["search.html"].includes("test-article.html"));
+const tagged=add({...sample,tags:["linear-algebra","quantum-mechanics"]}).files["search.html"];
+assert.ok(tagged.includes("linear algebra · quantum mechanics"));
+assert.ok(a.files["sitemap.xml"].includes(site.base_url+"search.html"));
+assert.ok(a.files["articles.html"].includes('href="search.html"'));
+validatePageSource(discovery,"discovery index");validatePageSource(tagged,"tagged discovery fixture");
+console.log("F2 static discovery tests passed: subject and format groupings, chapter links, keywords and published-only index");

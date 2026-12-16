@@ -1,3 +1,4 @@
+import {renderSearch} from "./search.mjs";
 import {renderLibrary} from "./library.mjs";
 import {accessiblePage} from "./accessibility.mjs";
 import {legacyPresentation} from "./presentation.mjs";
@@ -74,11 +75,12 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
   out[url(r)]=fill(templates.article,{PAGE_TITLE:esc(r.title+" | "+site.name),SUMMARY:esc(r.summary),CANONICAL:esc(site.base_url+url(r)),ARTICLE_BODY:content});
  }
  out["articles.html"]=fill(read("templates/library.html"),{LIBRARY_BODY:renderLibrary(published,taxonomy,esc)});
+ out["search.html"]=fill(read("templates/search.html"),{SEARCH_BODY:renderSearch(published,taxonomy,knownFormats,esc)});
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");
- out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
+ out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html","search.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
  for(const p of Object.keys(out))if(p.endsWith(".html")){
-  if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a>');
+  if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a><a href="search.html"'+(p==="search.html"?' aria-current="page"':'')+'>Find</a>');
   out[p]=accessiblePage(out[p]);
  }
  // Validate internal links in generated HTML, including existing legacy anchors.
