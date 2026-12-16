@@ -1,3 +1,4 @@
+import {accessiblePage} from "./accessibility.mjs";
 import {legacyPresentation} from "./presentation.mjs";
 import {renderMigrationReferences} from "./migration.mjs";
 import {renderMath} from "./math.mjs";
@@ -74,6 +75,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");
  out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
+ for(const p of Object.keys(out))if(p.endsWith(".html"))out[p]=accessiblePage(out[p]);
  // Validate internal links in generated HTML, including existing legacy anchors.
  const anchors={};for(const [p,h] of Object.entries(out))if(p.endsWith(".html")){const ids=[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);anchors[p]=new Set(ids);check(anchors[p].size===ids.length,"Duplicate HTML anchor: "+p);}
  let links=0;

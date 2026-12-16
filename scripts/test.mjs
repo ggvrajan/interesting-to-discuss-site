@@ -1,3 +1,4 @@
+import {accessiblePage} from "./accessibility.mjs";
 import {renderMath} from "./math.mjs";
 import {renderFigure} from "./figures.mjs";
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const exists=p=>fs.existsSync(path.join(root,'docs',p));
 const run=()=>generate(site,tax,records,templates,read,exists);const a=run();assert.deepEqual(a,run());
-for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],read(r.source.path));
+for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path)));
 const sample={
   "schema_version": 1,
   "id": "test-article",
@@ -122,3 +123,7 @@ for(const r of records.filter(r=>r.source.format==="migrated-markdown")){
  assert.equal(p.files[file],a.files[file],r.id+" unaffected by synthetic addition");
 }
 console.log("Current catalogue isolation passed");
+
+assert.ok(mathPage.includes('class="math-display" role="region" tabindex="0" aria-label="Displayed equation"'));
+assert.ok(sci.includes('class="table-wrap" role="region" tabindex="0" aria-label="Illustrative"'));
+assert.ok(!news || !add(news).files["test-article.html"].includes('<aside class="references">'));

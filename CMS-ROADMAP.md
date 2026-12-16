@@ -26,3 +26,5 @@ D5/D6: remaining two essays now use Markdown and structured figures/references i
 D7/D8 final review: shared imported-essay presentation, exact catalogue-to-topic comparison, reference and content integrity tests, six canonical sitemap URLs and article-addition isolation. Stage D implementation is complete; CI confirmation required for the final commit. E: full JSON Schema validation, stronger security and browser checks; F: publishing, RSS and search. Production remains unchanged.
 
 E1 schema validation passed. E2/E3: add Playwright three-engine responsive checks, selected axe gates, diagnostic reports and screenshots. Actual CI results and visual review must be confirmed before closing these milestones. E4-E6 security, publication controls and rollback remain.
+
+E2/E3: cross-browser run #10 passed 72/72, with three recurring axe rule categories remaining. Semantic remediation and stricter axe gating implemented; confirm rerun results before closure. No CSP weakening or production deployment.

@@ -61,7 +61,7 @@ const files=fs.readdirSync(preview).filter(p=>p.endsWith(".html")).sort().concat
 const sizes=[{name:"desktop",width:1440,height:900},{name:"tablet",width:768,height:1024},{name:"mobile",width:390,height:844}];
 const engines={chromium,firefox,webkit};
 const report={cases:[],failures:[],accessibilityFindings:[]};
-const gateRules=new Set(["document-title","html-has-lang","image-alt","link-name","button-name","label","duplicate-id-aria","landmark-one-main","aria-valid-attr","aria-valid-attr-value"]);
+// All violations detected by the configured axe tags now fail the build.
 const check=(ok,m)=>{if(!ok)throw Error(m)};
 try{
  for(const [engine,browserType] of Object.entries(engines)){
@@ -124,11 +124,19 @@ try{
         check(new URL(page.url()).hash==="#main","Skip link failed");
         await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0)});
        }
+       // Verify keyboard focus for scientific scroll containers, including on narrow screens.
+       for(const region of await page.locator(".table-wrap,.math-display").all()){
+        check(await region.getAttribute("tabindex")==="0","Scientific scroll region missing keyboard focus");
+        check(await region.getAttribute("aria-label"),"Scientific scroll region missing name");
+        await region.focus();
+        check(await region.evaluate(el=>el===document.activeElement),"Scientific scroll region cannot receive focus");
+       }
+       await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0)});
        // axe runs inside the test browser only; no script is added to production.
        await page.evaluate(axe.source);
        const audit=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]}}));
        for(const v of audit.violations)report.accessibilityFindings.push({case:key,rule:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>n.target)});
-       const violations=audit.violations.filter(v=>gateRules.has(v.id));
+       const violations=audit.violations;
        check(!violations.length,"Accessibility gate failed: "+violations.map(v=>v.id).join(","));
        if(engine==="chromium")await page.screenshot({path:path.join(reportDir,key+".png"),fullPage:false,animations:"disabled"});
        report.cases.push({case:key,status:"passed",math:dom.math.length,figures:dom.figures,accessibilityViolations:audit.violations.length});
