@@ -25,3 +25,5 @@ D1/D2: migration/ holds extracted intermediate content and separately structured
 D3b/D3c: formats now distinguish news, explainers, examination updates/analysis, solved problems, data analysis and historical discussions from subject topics. Optional structured references and corrections appear in generated Markdown article pages. See editorial/policy.md.
 
 D4: JEE uses migrated-markdown. Its source body is article.md, figures and chapter references are structured JSON, and presentation.html preserves the historical introduction, navigation and page shell during migration. No article chapter prose is stored in that shell. The original docs/ page remains a comparison baseline. The legacy-import editorial marker and unknown dates are deliberately preserved. This is not new source verification or a new publication.
+
+D5/D6: gold and middle-class now also use migrated-markdown with independent figure and chapter-reference JSON files. All three existing essays are rendered from separated content in the preview generator; original docs/ files are retained as baselines. Legacy dates and source review status remain unchanged.

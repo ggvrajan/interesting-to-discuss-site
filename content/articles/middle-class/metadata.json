@@ -20,8 +20,8 @@
   "tags": [],
   "url_path": "/middle-class.html",
   "source": {
-    "format": "legacy-html",
-    "path": "docs/middle-class.html"
+    "format": "migrated-markdown",
+    "path": "content/articles/middle-class/article.md"
   },
   "sections": [
     {

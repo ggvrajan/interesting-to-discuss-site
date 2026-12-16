@@ -18,8 +18,8 @@
   "tags": [],
   "url_path": "/gold.html",
   "source": {
-    "format": "legacy-html",
-    "path": "docs/gold.html"
+    "format": "migrated-markdown",
+    "path": "content/articles/gold/article.md"
   },
   "sections": [
     {
