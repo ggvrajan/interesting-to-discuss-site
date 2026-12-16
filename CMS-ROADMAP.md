@@ -32,3 +32,5 @@ E2/E3: cross-browser run #10 passed 72/72, with three recurring axe rule categor
 E2/E3 confirmed in run #12: 72/72 browser cases, zero axe findings, zero reported dependency vulnerabilities. E4: static security guards, browser DOM verification, asset restrictions, dependency update configuration and scheduled audit. CI confirmation and repository-level controls remain outstanding; E5/E6 follow.
 
 E5/E6: review-only SHA-256 release proposals, explicit reviewed-digest verification, tests for stale and modified proposals and deletions, and non-deploying rollback preview. Repository-level enforcement and actual publication remain disabled pending owner review and Stage F/J. See editorial/PUBLICATION-AND-RECOVERY.md.
+
+E4 and E5/E6 unit checks confirmed in run #15, including 72 browser cases and zero axe findings. Full Git-history recovery and release rehearsal added; confirm its CI result. Main still unprotected, no rulesets configured. Owner repository controls and actual release remain pending.

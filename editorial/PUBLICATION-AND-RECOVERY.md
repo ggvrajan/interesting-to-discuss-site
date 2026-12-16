@@ -18,3 +18,7 @@ Known-good initial production commit: cd40d6aca3ef76a4b47a07d3bd2607a8656f2911. 
 ## Repository-level enforcement (owner action before launch)
 
 Protect main with a ruleset or branch protection: require pull requests and passing CMS validation, block force pushes/deletions, restrict direct pushes and bypass privileges where supported. Require independent review only if a trusted second reviewer exists; a sole owner cannot approve their own PR through GitHub review. Keep an explicit owner review decision before merging. Enable two-factor authentication, secret scanning/push protection and Dependabot alerts where available. Use read-only validation tokens, no privileged pull_request_target execution, and a separate least-privilege agent identity. These are not activated by this document. Verify the actual repository settings before production release.
+
+## Automated rehearsal
+
+CI checks out full Git history and runs a review-only proposal and rollback rehearsal against the fixed original deployment commit. It verifies each of the 15 recovered files against its original Git blob, tests incorrect digests and changed preview bytes, refuses overwrite of an existing recovery directory, and confirms a clean source tree. The rehearsal supplies its own test digest, not owner approval. Repository rulesets were empty and main was unprotected at the last inspection; real release remains blocked by the documented owner controls.

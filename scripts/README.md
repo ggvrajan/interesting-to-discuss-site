@@ -43,3 +43,5 @@ Build-time source and asset validation and parsed DOM checks enforce the script-
 ## E5/E6 release safeguards
 
 See editorial/PUBLICATION-AND-RECOVERY.md. Run `node scripts/test-release.mjs`. The release-plan commands prepare and verify an exact review proposal against a fixed production commit; they do not grant approval, copy to docs or deploy. rollback-preview reconstructs a known-good production tree into a new ignored directory. CI exercises the integrity tests; a full Git recovery rehearsal is still required.
+
+Real-history rehearsal: after a clean build, run `node scripts/test-release-rehearsal.mjs` with full Git history. This compares the fixed original production commit, tests stale preview bytes and a wrong digest, checks every recovered blob and removes only its own ignored rehearsal directories. The test digest is not publication approval.
