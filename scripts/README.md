@@ -53,3 +53,7 @@ The generator emits articles.html, a chronological library of published records 
 ## F2 static discovery
 
 search.html is a public metadata/chapter index with five subject groups, twelve format groups and an alphabetical directory. Native browser Find searches the visible titles, summaries, tags, subject names and chapter headings, not all article bodies. Navigation links act as pre-generated browse filters, not interactive multi-filter controls. All output is derived from published records only, with no script, form, external search or tracking. Full-text interactive search would require a separately reviewed change to the runtime policy. Historical content comparisons allow only the additional navigation link. New canonical page and links are validated by existing tests.
+
+## F3 RSS subscriptions
+
+Eight deterministic RSS 2.0 feeds: all publications, news/research updates, examination updates and five subjects. Undated historical entries omit pubDate; no fabricated dates. Published-only metadata, stable canonical GUIDs, escaped descriptions, and empty feeds allowed. feeds.html is the human-readable directory; normal pages advertise the all-publications feed through an alternate link. Python standard-library XML validation checks actual preview files against catalogue metadata. Release and rollback allowlists recognize only the eight named feeds. No new npm dependencies or runtime scripts. Feeds become available after reviewed deployment.

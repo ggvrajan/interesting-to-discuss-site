@@ -31,6 +31,8 @@ jobs:
         run: node scripts/test-release.mjs
       - name: Generate static preview
         run: npm run build
+      - name: Parse and validate RSS XML
+        run: python3 scripts/test-rss.py
       - name: Rehearse release and recovery against Git history
         run: node scripts/test-release-rehearsal.mjs
       - name: Install test browsers

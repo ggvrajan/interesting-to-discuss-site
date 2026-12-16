@@ -15,7 +15,7 @@ export function manifest(dir){
    require(!d.isSymbolicLink(),"symbolic link "+rel);
    if(d.isDirectory()){require(rel==="assets"||rel.startsWith("assets/"),"unexpected directory "+rel);walk(p);continue;}
    require(d.isFile(),"non-regular file "+rel);
-   require(/^(?:[a-z0-9-]+\.html|sitemap\.xml|robots\.txt|CNAME|\.nojekyll|assets\/[a-zA-Z0-9][a-zA-Z0-9._/-]*)$/.test(rel),"unexpected file "+rel);
+   require(/^(?:[a-z0-9-]+\.html|sitemap\.xml|rss(?:-news|-examinations|-science-mathematics|-education|-economics-finance|-society|-technology-ai)?\.xml|robots\.txt|CNAME|\.nojekyll|assets\/[a-zA-Z0-9][a-zA-Z0-9._/-]*)$/.test(rel),"unexpected file "+rel);
    const bytes=fs.readFileSync(p);
    entries.push({path:rel,bytes:bytes.length,sha256:digest(bytes)});
   }

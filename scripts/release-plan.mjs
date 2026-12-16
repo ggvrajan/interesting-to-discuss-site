@@ -17,7 +17,7 @@ try{
  // No shell, no archive extraction from an untrusted path.
  const entries=git(["ls-tree","-r",baseCommit,"--","docs"]).split("\n").map(line=>{const m=line.match(/^100644 blob ([a-f0-9]{40})\t(docs\/.+)$/);if(!m)throw Error("Unexpected production tree entry");return {sha:m[1],name:m[2]};});
  for(const {sha,name} of entries){
-  if(!/^docs\/(?:[a-z0-9-]+\.html|sitemap\.xml|robots\.txt|CNAME|\.nojekyll|assets\/[a-zA-Z0-9][a-zA-Z0-9._/-]*)$/.test(name)||name.split("/").some(x=>x===".."||x==="."))throw Error("Unexpected production path: "+name);
+  if(!/^docs\/(?:[a-z0-9-]+\.html|sitemap\.xml|rss(?:-news|-examinations|-science-mathematics|-education|-economics-finance|-society|-technology-ai)?\.xml|robots\.txt|CNAME|\.nojekyll|assets\/[a-zA-Z0-9][a-zA-Z0-9._/-]*)$/.test(name)||name.split("/").some(x=>x===".."||x==="."))throw Error("Unexpected production path: "+name);
   const target=path.join(temp,name.slice(5));fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,execFileSync("git",["cat-file","blob",sha],{cwd:root,maxBuffer:25*1024*1024}));
  }
  const before=manifest(temp),after=securePreview(path.join(root,"build-preview"));

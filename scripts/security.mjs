@@ -38,6 +38,7 @@ export function inspectSecurity({origin,policy}){
     check(u.protocol==="https:"&&!u.username&&!u.password,"Unsafe URL "+tag);
     if(tag==="a"&&n==="href")continue;
     if(tag==="link"&&n==="href"&&el.rel==="canonical"){check(u.origin===origin,"Wrong canonical origin");continue}
+    if(tag==="link"&&n==="href"&&el.rel==="alternate"){check(el.type==="application/rss+xml"&&u.origin===origin&&u.pathname==="/rss.xml"&&!u.search&&!u.hash,"Unexpected alternate feed");continue}
     check(u.origin===origin&&u.pathname.startsWith("/assets/"),"Unexpected resource URL "+tag+" "+u.pathname);
     check((tag==="link"&&n==="href"&&["stylesheet","icon"].includes(el.rel))||(tag==="img"&&n==="src"),"Unexpected resource element "+tag);
    }

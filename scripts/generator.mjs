@@ -1,3 +1,4 @@
+import {makeFeeds,renderFeedDirectory} from "./feeds.mjs";
 import {renderSearch} from "./search.mjs";
 import {renderLibrary} from "./library.mjs";
 import {accessiblePage} from "./accessibility.mjs";
@@ -15,7 +16,7 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
  const names=new Map(taxonomy.map(t=>[t.id,t.label]));
  const knownFormats=["research-essay","analytical-article","interesting-question","research-update","video-companion","news","explainer","examination-update","examination-analysis","solved-problem","data-analysis","historical-discussion"];
- const reserved=new Set(["index","topics","about","404","articles","news","search"]);
+ const reserved=new Set(["index","topics","about","404","articles","news","search","feeds"]);
  check(site.base_url==="https://interestingtodiscuss.com/"&&site.output_directory==="docs","Unexpected site configuration");
  check(unique(taxonomy.map(t=>t.id))&&taxonomy.every(t=>slug.test(t.id)&&typeof t.label==="string"&&typeof t.description==="string"),"Invalid taxonomy");
  const seen=new Set();
@@ -76,11 +77,18 @@ export function generate(site,taxonomy,records,templates,read,assetExists) {
  }
  out["articles.html"]=fill(read("templates/library.html"),{LIBRARY_BODY:renderLibrary(published,taxonomy,esc)});
  out["search.html"]=fill(read("templates/search.html"),{SEARCH_BODY:renderSearch(published,taxonomy,knownFormats,esc)});
+ const feeds=makeFeeds(site,taxonomy,published);
+ Object.assign(out,feeds.files);
+ out["feeds.html"]=fill(read("templates/feeds.html"),{FEEDS_BODY:renderFeedDirectory(feeds.groups,esc)});
  out["about.html"]=read("docs/about.html");out["404.html"]=read("docs/404.html");
- out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html","search.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
+ out["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+["","about.html","topics.html","articles.html","search.html","feeds.html",...published.map(url)].map(p=>`  <url><loc>${esc(site.base_url+p)}</loc></url>`).join("\n")+"\n</urlset>\n";
  out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${site.base_url}sitemap.xml\n`;
  for(const p of Object.keys(out))if(p.endsWith(".html")){
   if(p!=="404.html")out[p]=out[p].replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html"'+(p==="articles.html"?' aria-current="page"':'')+'>Articles</a><a href="search.html"'+(p==="search.html"?' aria-current="page"':'')+'>Find</a>');
+  if(p!=="404.html"){
+   out[p]=out[p].replace("</head>",'<link rel="alternate" type="application/rss+xml" title="Interesting to discuss — All publications" href="https://interestingtodiscuss.com/rss.xml"></head>');
+   out[p]=out[p].replace('<footer class="shell footer">','<footer class="shell footer"><a href="feeds.html">RSS subscriptions</a>');
+  }
   out[p]=accessiblePage(out[p]);
  }
  // Validate internal links in generated HTML, including existing legacy anchors.

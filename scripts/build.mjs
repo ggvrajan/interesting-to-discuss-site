@@ -19,7 +19,7 @@ const templates={home:read('templates/home.html'),topics:read('templates/topics.
 const result=generate(site,topics,records,templates,read,p=>fs.existsSync(path.join(root,'docs',p))&&fs.statSync(path.join(root,'docs',p)).isFile());
 for(const [p,html] of Object.entries(result.files)){
  if(p.endsWith(".html"))validatePageSource(html,p);
- if(!/^(?:[a-z0-9-]+\.html|sitemap\.xml|robots\.txt)$/.test(p))throw Error("Unexpected generated output: "+p);
+ if(!/^(?:[a-z0-9-]+\.html|sitemap\.xml|rss(?:-news|-examinations|-science-mathematics|-education|-economics-finance|-society|-technology-ai)?\.xml|robots\.txt)$/.test(p))throw Error("Unexpected generated output: "+p);
 }
 const assetCount=validateAssets(path.join(root,"docs/assets"));
 if(read("docs/CNAME").trim()!=="interestingtodiscuss.com"||read("docs/.nojekyll").trim()!=="")throw Error("Unexpected Pages configuration");

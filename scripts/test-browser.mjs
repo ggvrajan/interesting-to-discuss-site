@@ -111,6 +111,7 @@ try{
         for(const href of dom.links){
          const u=new URL(href,origin+"/"+file);if(u.origin!==base&&u.origin!==origin)continue;
          const dest=u.pathname.slice(1)||"index.html";
+         if(/^(?:rss(?:-news|-examinations|-science-mathematics|-education|-economics-finance|-society|-technology-ai)?\.xml)$/.test(dest)){check(!u.hash&&fs.existsSync(path.join(preview,dest)),"Missing RSS feed "+href);continue;}
          check(files.includes(dest),"Missing local page "+href);
          if(u.hash&&dest===file)check(dom.ids.includes(decodeURIComponent(u.hash.slice(1))),"Missing local anchor "+href);
         }

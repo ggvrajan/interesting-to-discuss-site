@@ -38,3 +38,5 @@ E4 and E5/E6 unit checks confirmed in run #15, including 72 browser cases and ze
 Stage E technical validation confirmed in run #16: real-history recovery 15/15 exact blobs, 72/72 browser tests, zero axe findings and zero reported dependency vulnerabilities. F1: generated article library, homepage listing limit, navigation and sitemap inclusion. Repository protections remain pending before release.
 
 F2: generated static discovery page with subject and format groupings and alphabetical article/chapter index. Native browser Find supports metadata keywords; interactive full-text query search is deferred rather than weakening the no-script policy. CI confirmation pending.
+
+F1 and F2 confirmed: runs #17 and #18 passed 81/81 and 90/90 browser cases respectively, zero axe findings. F3 implements eight RSS feeds, directory, discovery metadata and independent XML validation; CI confirmation pending. Production unchanged.

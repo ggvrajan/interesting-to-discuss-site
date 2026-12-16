@@ -19,7 +19,7 @@ for(const r of records)validateArticle(r);
 const templates={home:read('templates/home.html'),topics:read('templates/topics.html'),article:read('templates/article.html')};
 const exists=p=>fs.existsSync(path.join(root,'docs',p));
 const run=()=>generate(site,tax,records,templates,read,exists);const a=run();assert.deepEqual(a,run());
-for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a><a href="search.html">Find</a>')));
+for(const r of records.filter(r=>r.source.format==='legacy-html'))assert.equal(a.files[r.slug+'.html'],accessiblePage(read(r.source.path).replace('<nav aria-label="Main navigation">','<nav aria-label="Main navigation"><a href="articles.html">Articles</a><a href="search.html">Find</a>').replace("</head>",'<link rel="alternate" type="application/rss+xml" title="Interesting to discuss — All publications" href="https://interestingtodiscuss.com/rss.xml"></head>').replace('<footer class="shell footer">','<footer class="shell footer"><a href="feeds.html">RSS subscriptions</a>')));
 const sample={
   "schema_version": 1,
   "id": "test-article",
@@ -173,7 +173,7 @@ assert.ok(newLibrary.includes('<time datetime="2026-12-16">2026-12-16</time>'));
 assert.ok(newLibrary.indexOf("test-article.html")<newLibrary.indexOf("jee.html"));
 assert.ok(!approved.files["articles.html"].includes("test-article.html"));
 for(const r of records.filter(r=>r.status==="published"))assert.equal([...libraryPage.matchAll(new RegExp('<h3><a href="'+r.slug+'\\.html"','g'))].length,1);
-for(const id of ["articles","news","search"])assert.throws(()=>add({...sample,id,slug:id,url_path:"/"+id+".html",source:{format:"markdown",path:"content/articles/"+id+"/article.md"}}),/Invalid or duplicate article ID/);
+for(const id of ["articles","news","search","feeds"])assert.throws(()=>add({...sample,id,slug:id,url_path:"/"+id+".html",source:{format:"markdown",path:"content/articles/"+id+"/article.md"}}),/Invalid or duplicate article ID/);
 assert.ok(a.files["sitemap.xml"].includes(site.base_url+"articles.html"));
 assert.ok(a.files["index.html"].includes('href="articles.html"'));
 assert.ok(a.files["about.html"].includes('href="articles.html"'));
@@ -200,3 +200,21 @@ assert.ok(a.files["sitemap.xml"].includes(site.base_url+"search.html"));
 assert.ok(a.files["articles.html"].includes('href="search.html"'));
 validatePageSource(discovery,"discovery index");validatePageSource(tagged,"tagged discovery fixture");
 console.log("F2 static discovery tests passed: subject and format groupings, chapter links, keywords and published-only index");
+
+const rssNames=Object.keys(a.files).filter(x=>/^rss(?:-.*)?\.xml$/.test(x));
+assert.equal(rssNames.length,8);
+assert.equal((a.files["rss.xml"].match(/<item>/g)||[]).length,records.filter(r=>r.status==="published").length);
+assert.ok(p.files["rss.xml"].includes("<title>Test &lt;article&gt;</title>"));
+assert.ok(p.files["rss.xml"].includes("<description>Example &amp;amp; test</description>"));
+assert.ok(p.files["rss.xml"].includes("<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>"));
+assert.ok(p.files["rss-science-mathematics.xml"].includes("test-article.html"));
+assert.ok(!p.files["rss-education.xml"].includes("test-article.html"));
+assert.ok(!approved.files["rss.xml"].includes("test-article.html"));
+assert.ok(add(news).files["rss-news.xml"].includes("test-article.html"));
+assert.ok(add({...news,format:"examination-update"}).files["rss-examinations.xml"].includes("test-article.html"));
+assert.ok(a.files["feeds.html"].includes('href="rss.xml"'));
+assert.ok(a.files["index.html"].includes('type="application/rss+xml"'));
+assert.ok(a.files["sitemap.xml"].includes(site.base_url+"feeds.html"));
+assert.ok(!a.files["sitemap.xml"].includes("rss.xml"));
+assert.throws(()=>add({...sample,title:"Bad\u0001XML"}),/Invalid XML character/);
+console.log("F3 RSS tests passed: eight feeds, published-only routing, real dates, stable GUIDs and safe escaping");
