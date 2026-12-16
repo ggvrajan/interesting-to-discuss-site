@@ -1,3 +1,4 @@
+import {checkDraft} from "./draft.mjs";
 import {CSP,validatePageSource} from "./security.mjs";
 import {validateAssets} from "./asset-security.mjs";
 import os from "node:os";
@@ -239,3 +240,17 @@ assert.ok(a.files["index.html"].includes('href="news.html"'));
 assert.ok(!a.files["jee.html"].includes("article:published_time"));
 validatePageSource(updates,"updates page");
 console.log("F4/F5 news and SEO tests passed: verified-format routing, unpublished exclusion, canonical sitemap and genuine metadata dates");
+
+const candidate={version:1,prepared_on:"2026-12-16",article:{id:sample.id,title:sample.title,summary:sample.summary,format:sample.format,primary_topic:sample.primary_topic,topics:sample.topics,tags:sample.tags,sections:sample.sections,video_url:null,references:[]},body:"## Example\n\nA self-contained explanation.",verification:{method:"established-knowledge",source_review:"not-required",calculation_checked:false,notes:"Synthetic validation fixture.",limitations:"Not a real article."},rights_note:"Synthetic original test text."};
+const draftEnv={site,taxonomy:tax,records,templates,read,assetExists:exists,validateArticle,generate};
+const result=checkDraft(candidate,draftEnv);
+assert.equal(result.status,"technically-valid-draft");
+assert.equal(result.publication,"not-published");
+assert.ok(!Object.hasOwn(result,"metadata"));
+assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,status:"published"}},draftEnv),/must not carry approval/);
+assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,id:"jee"}},draftEnv),/already exists/);
+assert.throws(()=>checkDraft({...candidate,article:{...candidate.article,format:"news"}},draftEnv),/source-backed update/);
+assert.throws(()=>checkDraft({...candidate,body:"## Incorrect heading\n\nText."},draftEnv),/headings/);
+assert.throws(()=>checkDraft({...candidate,verification:{...candidate.verification,source_review:"pending"}},draftEnv),/unresolved/);
+assert.ok(!a.files["test-article.html"]);
+console.log("G/H private draft checks passed: no approval fields, no public write, valid renderer projection, duplicate and unresolved evidence rejection");

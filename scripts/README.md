@@ -61,3 +61,7 @@ Eight deterministic RSS 2.0 feeds: all publications, news/research updates, exam
 ## F4–F6 consolidated publishing infrastructure
 
 News, research and examination updates have separate sections, with published-only routing and honest empty states. Article date meta tags and sitemap lastmod use recorded dates only. Independent Python SEO audit checks canonical URL, Open Graph URL, unique titles, descriptions, indexability, dates and sitemap membership. Successful pushes to development/cms prepare a review-only release artifact against the fetched main commit, including complete preview files and SHA-256 proposal. No copy into docs, approval, merge or deployment is performed. Review artifacts expire after 14 days.
+
+## G/H private research intake
+
+`node scripts/check-draft.mjs /private/path/draft.json` accepts the draft packet in editorial/draft-template.json, rejects files inside the public repo, validates evidence fields and renders in memory using a synthetic approval projection that is never persisted. Tests cover rejection of real approval fields, duplicate slugs, unresolved evidence, invalid Markdown, and unpublished draft isolation. This is not factual verification or approval. See editorial/AGENT-WORKFLOW.md.

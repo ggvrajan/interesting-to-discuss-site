@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "prepared_on": "2000-01-01",
+  "article": {
+    "id": "example-draft",
+    "title": "Example only",
+    "summary": "Replace with actual draft summary.",
+    "format": "explainer",
+    "primary_topic": "science-mathematics",
+    "topics": [
+      "science-mathematics"
+    ],
+    "tags": [],
+    "sections": [
+      {
+        "id": "explanation",
+        "title": "Explanation",
+        "topics": [
+          "science-mathematics"
+        ]
+      }
+    ],
+    "video_url": null,
+    "references": []
+  },
+  "body": "## Explanation\n\nReplace with original draft text.",
+  "verification": {
+    "method": "established-knowledge",
+    "source_review": "not-required",
+    "calculation_checked": false,
+    "notes": "Template only — replace with actual verification.",
+    "limitations": "Template only."
+  },
+  "rights_note": "Template only — document actual rights."
+}
