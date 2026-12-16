@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "example-article",
+  "slug": "example-article",
+  "title": "Example article title",
+  "summary": "Replace with the approved public summary.",
+  "format": "analytical-article",
+  "language": "en",
+  "status": "approved",
+  "published_on": "2000-01-02",
+  "updated_on": null,
+  "primary_topic": "science-mathematics",
+  "topics": [
+    "science-mathematics"
+  ],
+  "tags": [],
+  "url_path": "/example-article.html",
+  "source": {
+    "format": "markdown",
+    "path": "content/articles/example-article/article.md"
+  },
+  "sections": [
+    {
+      "id": "main-question",
+      "title": "Main question",
+      "topics": [
+        "science-mathematics"
+      ]
+    }
+  ],
+  "media": {
+    "channel_url": "https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA",
+    "video_url": null
+  },
+  "editorial": {
+    "review_status": "approved",
+    "source_note": "Example only; replace with actual provenance.",
+    "source_review": "verified",
+    "approval_date": "2000-01-01"
+  },
+  "migration": null
+}

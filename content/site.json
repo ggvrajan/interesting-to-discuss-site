@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Interesting to discuss",
+  "base_url": "https://interestingtodiscuss.com/",
+  "language": "en",
+  "channel_url": "https://www.youtube.com/channel/UChSpPN6dk5lMiqGN-5-twIA",
+  "output_directory": "docs",
+  "article_url_pattern": "/{slug}.html",
+  "topic_directory": "/topics.html",
+  "topic_taxonomy": "content/topics.json",
+  "article_metadata_pattern": "content/articles/*/metadata.json",
+  "publication_policy": "Public repository: only content authorised for public disclosure; private drafts and sensitive sources stay outside this repository."
+}

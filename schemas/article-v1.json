@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interestingtodiscuss.com/schemas/article-v1.json",
+  "title": "Interesting to discuss article metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "slug",
+    "title",
+    "summary",
+    "format",
+    "language",
+    "status",
+    "published_on",
+    "updated_on",
+    "primary_topic",
+    "topics",
+    "tags",
+    "url_path",
+    "source",
+    "sections",
+    "media",
+    "editorial",
+    "migration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "enum": [
+        "research-essay",
+        "analytical-article",
+        "interesting-question",
+        "research-update",
+        "video-companion"
+      ]
+    },
+    "language": {
+      "const": "en"
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "published"
+      ]
+    },
+    "published_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "updated_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "primary_topic": {
+      "enum": [
+        "science-mathematics",
+        "education",
+        "economics-finance",
+        "society",
+        "technology-ai"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "science-mathematics",
+          "education",
+          "economics-finance",
+          "society",
+          "technology-ai"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "url_path": {
+      "type": "string",
+      "pattern": "^/[a-z0-9]+(?:-[a-z0-9]+)*\\.html$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "path"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "markdown",
+            "legacy-html"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(content/articles/[a-z0-9-]+/article\\.md|docs/[a-z0-9-]+\\.html)$"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "topics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "science-mathematics",
+                "education",
+                "economics-finance",
+                "society",
+                "technology-ai"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel_url",
+        "video_url"
+      ],
+      "properties": {
+        "channel_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "video_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_status",
+        "source_note",
+        "source_review",
+        "approval_date"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "approved",
+            "legacy-import"
+          ]
+        },
+        "source_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_review": {
+          "enum": [
+            "pending",
+            "verified"
+          ]
+        },
+        "approval_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "migration": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "figure_count",
+            "source_blob_sha"
+          ],
+          "properties": {
+            "figure_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_blob_sha": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "format": {
+                "const": "markdown"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "path": {
+                "pattern": "^content/articles/[a-z0-9-]+/article\\.md$"
+              }
+            }
+          },
+          "published_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "editorial": {
+            "properties": {
+              "review_status": {
+                "const": "approved"
+              },
+              "source_review": {
+                "const": "verified"
+              },
+              "approval_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "migration": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "format": {
+                "const": "legacy-html"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "path": {
+                "pattern": "^docs/[a-z0-9-]+\\.html$"
+              }
+            }
+          },
+          "migration": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

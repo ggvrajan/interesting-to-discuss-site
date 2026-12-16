@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "science-mathematics",
+      "label": "Science & Mathematics",
+      "description": "Concepts, models and reasoning"
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "description": "Examinations and institutions"
+    },
+    {
+      "id": "economics-finance",
+      "label": "Economics & Finance",
+      "description": "Markets, policy and households"
+    },
+    {
+      "id": "society",
+      "label": "Society",
+      "description": "Living standards and social change"
+    },
+    {
+      "id": "technology-ai",
+      "label": "Technology & AI",
+      "description": "Methods, opportunities and limitations"
+    }
+  ]
+}

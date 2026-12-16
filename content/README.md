@@ -1,0 +1,21 @@
+# Content catalogue — stage A/B
+
+This is the first step toward a file-based CMS. It does not change the live website or run a build. Existing published HTML remains the authoritative body until Stage D migration.
+
+## Layout
+
+- `site.json`: site-wide configuration and URL policy.
+- `topics.json`: stable topic IDs and display labels.
+- `articles/<id>/metadata.json`: one record per publication.
+- `articles/<id>/article.md`: future source body; not yet present for legacy essays.
+- `../schemas/article-v1.json`: JSON Schema for public article metadata.
+- `../editorial/article-template.md`: suggested Markdown structure.
+- `../editorial/metadata-template.json`: example, not part of the catalogue.
+
+## Contract for future generator
+
+Each ID and slug must be unique; ID is stable, and slug/URL must not change after publication without a deliberate redirect plan. For now use `id == slug` and `url_path == /<slug>.html`. Primary topic must appear in topics. Section IDs are unique within an article; each section topic must appear in the article topics, and the union of section topics must equal the article topics. Preserve legacy anchors exactly. Tags are optional, lower-case hyphenated IDs. The source path must match the article ID and format, and exist before building. Dates use ISO YYYY-MM-DD; null dates on imported legacy records mean unknown, not today. New Markdown publications require verified sources, explicit editorial approval and publication date; the generator should only emit records marked published. An approved record is not published until a deliberate publication decision. An approved date and publication date must be checked for sensible ordering. No unpublished confidential materials are permitted on any branch of this public repository.
+
+The existing three records reproduce the current topic assignments, chapter anchors and figure counts. Legacy-import is a migration marker, not a claim of independent editorial or source verification. A null video URL means the exact episode link has not been verified. The channel URL remains available.
+
+Future stages: implement deterministic rendering and validation, migrate the legacy bodies while preserving all URLs and figures, generate listings, sitemap and RSS, then introduce supervised publishing. No workflow or agent is active yet.
